@@ -55,7 +55,7 @@ export default function Webinar() {
           <span className="pres">present</span>
         </div>
         {guest && <p className="wb-hello">{guest}, your invitation is waiting.</p>}
-        <div className="wb-kicker"><i />{d?.kicker || 'LIVE WEBINAR'}{mba && <b>For MBA students</b>}</div>
+        <div className="wb-kicker"><i />{d?.kicker || 'LIVE WEBINAR'}<b>Open to all students</b></div>
         <h1>{d ? <>The True Potential of <span className="wb-g">AI</span> and <span className="wb-g">Quantum Computing</span></> : ' '}</h1>
         <div className="wb-meta">
           <span><Icon n="cal" />{d?.when || 'Date & time announcing soon'}</span>

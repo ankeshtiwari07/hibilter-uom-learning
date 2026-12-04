@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query'
 import { ReactNode, useEffect, useState } from 'react'
 import { Icon } from '../../components/Icon'
 import { get } from '../../lib/api'
+import { BRAND } from '../../lib/brand'
 
 export type Faculty = { id: string; name: string; short: string }
 export type Programme = { id: string; faculty_id: string; name: string; level: string; years: number }

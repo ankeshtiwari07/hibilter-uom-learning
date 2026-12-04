@@ -88,12 +88,27 @@ def src_code(c: OC) -> str:
     return f"{'uni' if c.campaign == 'university' else 'corp'}-{cc}-{c.id[:6].lower()}"
 
 
+def _lb() -> str | None:
+    lb = get_settings().outreach_link_base
+    return lb.rstrip("/") if lb else None
+
+
 def reg_link(c: OC) -> str:
-    return f"{mail.base()}/webinar?src={src_code(c)}"
+    return f"{_lb() or mail.base()}/webinar?src={src_code(c)}"
 
 
 def unsub_url(c: OC) -> str:
-    return f"{mail.base()}/api/outreach/unsubscribe?t={mail.token(c.id, 'outreach')}"
+    t = mail.token(c.id, "outreach")
+    return f"{_lb()}/webinar/unsubscribe?t={t}" if _lb() else f"{mail.base()}/api/outreach/unsubscribe?t={t}"
+
+
+def _public_images(html: str) -> str:
+    """With a link base, serve the email's images from that site too (no LMS hostname anywhere in the mail)."""
+    lb = _lb()
+    if not lb:
+        return html
+    b = mail.base()
+    return html.replace(f"{b}{BANNER}", f"{lb}/assets/webinar/banner-landscape.png").replace(f"{b}/brand/", f"{lb}/assets/webinar/")
 
 
 def greeting(c: OC) -> str:
@@ -132,7 +147,7 @@ def render(w: Webinar, c: OC) -> tuple[str, str, str]:
         f"\n\n---\nFREE LIVE WEBINAR: {w.title}\n{w.presenters}\nWhen: {w.when_text}\nWhere: {w.where_text} · {w.duration_min} minutes\n"
         f"Register (link to share with your {who}): {link}\n\n"
         f"One-time invitation; you will not be added to a mailing list. Don't email me again: {unsub_url(c)}\n")
-    return SUBJECT[c.campaign], mail.layout(f"Free webinar on 11 December 2026 — please share with your {who}", "".join(body), footer), text
+    return SUBJECT[c.campaign], _public_images(mail.layout(f"Free webinar on 11 December 2026 — please share with your {who}", "".join(body), footer)), text
 
 
 def message_for(w: Webinar, c: OC, status: str, to: str | None = None) -> EmailMessage:
@@ -143,6 +158,20 @@ def message_for(w: Webinar, c: OC, status: str, to: str | None = None) -> EmailM
                         html=html, text=text, registration_id=c.id if not to else None, status=status,
                         headers={"_from_name": s.outreach_from_name, "_reply_to": s.outreach_reply_to, "_account": "outreach",
                                  "List-Unsubscribe": f"<{u}>", "List-Unsubscribe-Post": "List-Unsubscribe=One-Click"})
+
+
+async def rerender() -> int:
+    """Rebuild subject/body/headers of outreach mail not yet sent (after a template or link change)."""
+    async with SessionLocal() as db:
+        w = await db.get(Webinar, WEBINAR_ID)
+        msgs = (await db.execute(select(EmailMessage).where(EmailMessage.kind == "outreach",
+                                                            EmailMessage.status.in_(("held", "pending"))))).scalars().all()
+        for m in msgs:
+            c = await db.get(OC, m.registration_id)
+            fresh = message_for(w, c, m.status)
+            m.subject, m.html, m.text, m.headers = fresh.subject, fresh.html, fresh.text, fresh.headers
+        await db.commit()
+        return len(msgs)
 
 
 # ---------- commands ----------
@@ -503,6 +532,8 @@ async def _main(argv: list[str]) -> None:
             print({"sent": await daily_report(force=True)})
     elif cmd == "export":
         print({"exported": await export(argv[1])})
+    elif cmd == "rerender":
+        print({"rerendered": await rerender()})
     elif cmd == "watch":
         print(await watch_inbox())
 

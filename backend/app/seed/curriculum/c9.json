@@ -1,0 +1,1799 @@
+{
+ "course": "c9",
+ "presenter": "elena",
+ "modules": [
+  {
+   "id": "m1",
+   "title": "Module 1 · What AI and Quantum Computing Are, and Why They Meet",
+   "items": [
+    {
+     "id": "c9-L1",
+     "type": "virtual",
+     "title": "AI and Quantum Computing: What Each Really Is, and Why They Meet",
+     "dur": 18,
+     "objectives": [
+      "Explain in plain words how a modern AI system learns from data",
+      "Describe how a quantum computer differs from a faster ordinary computer",
+      "Give one way AI helps quantum computing and one way quantum may help AI"
+     ],
+     "chips": [
+      "Is a quantum computer just a supercomputer?",
+      "Does ChatGPT run on a quantum computer?",
+      "Why do people keep putting AI and quantum in the same sentence?"
+     ],
+     "lesson": {
+      "summary": [
+       "AI learns patterns from data and runs on ordinary chips today",
+       "Quantum computers use qubits and interference to help on specific problems",
+       "They meet in hybrid work: AI tames quantum hardware, quantum may aid science"
+      ],
+      "segments": [
+       {
+        "id": "seg1",
+        "title": "What modern AI actually does",
+        "slide": {
+         "kind": "steps",
+         "heading": "How a machine-learning system learns",
+         "steps": [
+          {
+           "title": "Collect examples",
+           "sub": "Past payments labelled normal or fraud"
+          },
+          {
+           "title": "Find patterns",
+           "sub": "The model adjusts millions of internal numbers"
+          },
+          {
+           "title": "Predict",
+           "sub": "Scores a new payment it has never seen"
+          },
+          {
+           "title": "Check and update",
+           "sub": "People review errors and retrain on new data"
+          }
+         ],
+         "note": {
+          "tone": "info",
+          "text": "All of this runs on ordinary chips such as processors and graphics cards."
+         }
+        },
+        "speech": [
+         "Let us start with artificial intelligence, because most of you already use it every day. When a mobile money service in Kenya pauses a payment that looks suspicious, a machine-learning model has usually made that call.",
+         "Nobody wrote a rule for every possible fraud. Instead, the model was trained on a large set of past transactions, each labelled as normal or fraudulent, and it learnt the patterns that separate the two.",
+         "Learning here means adjusting many internal numbers, called parameters or weights, until the model's predictions on the examples are mostly right. Then it applies those patterns to payments it has never seen.",
+         "Notice that all of this runs on ordinary, classical computers, especially graphics chips in data centres. Today's AI does not need a quantum computer at all."
+        ],
+        "simpler": [
+         "Let me put it more simply. Think of a new teller at a bank who watches thousands of transactions with an experienced colleague.",
+         "Over time the teller gets a feel for which payments look odd, without anyone writing down a rule for each case.",
+         "A machine-learning model does the same thing with numbers: it learns patterns from examples, then uses them to make predictions."
+        ],
+        "checkpoint": {
+         "id": "cp1",
+         "mandatory": true,
+         "maxAttempts": 3,
+         "question": "In your own words, how does a modern AI system, such as a fraud checker for mobile money payments, learn to do its job?",
+         "concepts": [
+          {
+           "id": "data",
+           "label": "It is trained on data or examples, such as past transactions",
+           "required": true,
+           "ask": "what the system learns from",
+           "rx": [
+            {
+             "re": "\\b(data|datasets?|examples?|samples?|transactions?|records?|history|historical)\\b",
+             "flags": "i"
+            },
+            {
+             "re": "\\b(train|trained|training)\\b",
+             "flags": "i"
+            },
+            {
+             "re": "\\b(past|previous|old|labell?ed)\\b[^.]{0,20}\\b(payments?|cases?|frauds?)\\b",
+             "flags": "i"
+            }
+           ]
+          },
+          {
+           "id": "patterns",
+           "label": "It finds patterns and adjusts itself to make predictions",
+           "required": true,
+           "ask": "what the system does with those examples",
+           "rx": [
+            {
+             "re": "\\bpatterns?\\b",
+             "flags": "i"
+            },
+            {
+             "re": "\\b(predict|classif|recogni[sz]|spot|flag)\\w*",
+             "flags": "i"
+            },
+            {
+             "re": "\\b(adjust|tun(e|es|ing)|tweak|weights?|parameters?)\\w*",
+             "flags": "i"
+            },
+            {
+             "re": "\\b(correlat|relationships?|trends?|resembl)\\w*",
+             "flags": "i"
+            }
+           ]
+          },
+          {
+           "id": "classical",
+           "label": "It runs on ordinary classical hardware today",
+           "required": false,
+           "ask": "what kind of computer it runs on",
+           "rx": [
+            {
+             "re": "\\bgpus?\\b",
+             "flags": "i"
+            },
+            {
+             "re": "\\b(graphics|ordinary|classical|normal|regular)\\b[^.]{0,20}\\b(computers?|hardware|chips?|cards?|processors?)\\b",
+             "flags": "i"
+            }
+           ]
+          }
+         ],
+         "misconceptions": [
+          {
+           "id": "rules",
+           "label": "It is not hand-programmed with every rule",
+           "rx": [
+            {
+             "re": "\\b(programm\\w*|codes?|coded|writes?|written|told)\\b[^.]{0,40}\\b(every|each|all)\\b[^.]{0,20}\\b(rules?|steps?|cases?)\\b",
+             "flags": "i"
+            },
+            {
+             "re": "\\bby hand\\b",
+             "flags": "i"
+            }
+           ]
+          },
+          {
+           "id": "human",
+           "label": "It does not think or understand like a human",
+           "rx": [
+            {
+             "re": "\\b(thinks?|understands?|reasons?)\\b[^.]{0,20}\\blike\\s+(a\\s+)?(human|person|people|brain)s?\\b",
+             "flags": "i"
+            }
+           ]
+          }
+         ],
+         "hints": [
+          "Here is a hint. Think about what the fraud checker was shown before it was ever switched on.",
+          "Another clue: it was given lots of past payments marked normal or fraud. What does it look for in those examples?",
+          "Let me be more direct. It is trained on past data and finds patterns it can use to predict new cases. Can you say that in your own words?"
+         ],
+         "model": "It is trained on large amounts of past data, such as labelled transactions, and finds patterns by adjusting its internal parameters so it can predict whether a new payment is fraudulent.",
+         "ack": "Exactly: it learns from lots of past examples and finds patterns it can use to predict new cases, rather than following hand-written rules.",
+         "reteach": "Picture a farmer in Ghana who has walked the same cocoa fields for twenty years. Nobody gave her a rulebook, yet she can glance at a leaf and say the tree is sick, because she has seen thousands of examples. A machine-learning model builds a similar feel, but from data, by tuning numbers until its guesses match the examples.",
+         "calibration": [
+          {
+           "answer": "It is trained on lots of past transactions and learns the patterns that separate normal payments from fraud, then uses them to flag new ones.",
+           "expected": "correct"
+          },
+          {
+           "answer": "it looks at loads of examples and finds patterns so it can predict whether a new payment is fraud",
+           "expected": "correct"
+          },
+          {
+           "answer": "By training on historical data the model adjusts its parameters until its predictions are mostly right.",
+           "expected": "correct"
+          },
+          {
+           "answer": "u give it data with labels like fraud or not fraud and it learns to spot the pattern",
+           "expected": "correct"
+          },
+          {
+           "answer": "It learns from a lot of data.",
+           "expected": "partial"
+          },
+          {
+           "answer": "it finds patterns",
+           "expected": "partial"
+          },
+          {
+           "answer": "It runs on powerful GPUs and predicts fraud",
+           "expected": "partial"
+          },
+          {
+           "answer": "A programmer writes every rule by hand into the system.",
+           "expected": "incorrect"
+          },
+          {
+           "answer": "It uses quantum physics to read people's minds",
+           "expected": "incorrect"
+          },
+          {
+           "answer": "not sure tbh",
+           "expected": "unclear"
+          }
+         ]
+        }
+       },
+       {
+        "id": "seg2",
+        "title": "What a quantum computer is, and is not",
+        "slide": {
+         "kind": "compare",
+         "heading": "Classical computer versus quantum computer",
+         "columns": [
+          {
+           "title": "Classical computer",
+           "points": [
+            "Bits that are 0 or 1",
+            "Excellent at almost every everyday task",
+            "Runs today's AI, phones and banking"
+           ]
+          },
+          {
+           "title": "Quantum computer",
+           "points": [
+            "Qubits using superposition and interference",
+            "Helps only on certain specific problems",
+            "Still small, noisy and experimental"
+           ]
+          }
+         ],
+         "note": {
+          "tone": "warn",
+          "text": "A quantum computer is not a faster laptop and will not replace one."
+         }
+        },
+        "speech": [
+         "Now to quantum computing, which is a very different idea. A quantum computer is not a faster version of your laptop. It processes information using qubits, which follow the rules of quantum physics.",
+         "Qubits can be in superposition, and a well-designed quantum algorithm uses interference to make wrong answers cancel out and right answers reinforce each other.",
+         "That trick only works for problems with the right mathematical structure, such as simulating molecules or factoring very large numbers. For sending email, editing a spreadsheet or streaming video, a quantum computer offers no advantage at all.",
+         "And today's machines are small and noisy, so for now they are research tools. The honest summary is a different way of computing, powerful for some problems, irrelevant for most."
+        ],
+        "simpler": [
+         "Here is a simpler way to think about it. A classical computer is like a reliable minibus that can take you almost anywhere.",
+         "A quantum computer is more like a specialised boat. On the right water it can do things the minibus never could, but on the road it is useless.",
+         "So the question is never which is faster in general, but which problems suit the boat."
+        ],
+        "checkpoint": {
+         "id": "cp2",
+         "mandatory": true,
+         "maxAttempts": 3,
+         "question": "A friend says a quantum computer is simply a much faster laptop that will speed up everything. What would you tell them?",
+         "concepts": [
+          {
+           "id": "specific",
+           "label": "It only gives an advantage on certain specific problems, not everything",
+           "required": true,
+           "ask": "which kinds of tasks a quantum computer actually speeds up",
+           "rx": [
+            {
+             "re": "\\b(only|just|mainly|specific|certain|particular|some|special(i[sz]ed)?|narrow|limited)\\b[^.]{0,30}\\b(problems?|tasks?|jobs?|types?|kinds?|calculations?|uses?|algorithms?|things|areas?)\\b",
+             "flags": "i"
+            },
+            {
+             "re": "\\b(not|never|no|won'?t|wont|doesn'?t|doesnt|can'?t|cant|isn'?t|isnt|aren'?t|wouldn'?t)\\b[^.]{0,25}\\b(everything|all tasks|every task|everyday|general[- ]purpose|all problems|browsing|e-?mails?|games)\\b",
+             "flags": "i"
+            },
+            {
+             "re": "\\b(no faster|not faster|slower)\\b",
+             "flags": "i"
+            }
+           ]
+          },
+          {
+           "id": "different",
+           "label": "It computes in a different way, using qubits and quantum effects",
+           "required": true,
+           "ask": "how a quantum computer works differently from a laptop",
+           "rx": [
+            {
+             "re": "\\bqubits?\\b",
+             "flags": "i"
+            },
+            {
+             "re": "\\b(superposition|interference|entangle\\w*|amplitudes?)\\b",
+             "flags": "i"
+            },
+            {
+             "re": "\\bquantum\\s+(physics|mechanics|effects?|states?|rules)\\b",
+             "flags": "i"
+            },
+            {
+             "re": "\\b(different|new|another|unlike)\\b[^.]{0,30}\\b(way|kind|type|approach|principles?|method|model)\\b",
+             "flags": "i"
+            }
+           ]
+          },
+          {
+           "id": "noisy",
+           "label": "Today's machines are small, noisy and experimental",
+           "required": false,
+           "ask": "how mature today's machines are",
+           "rx": [
+            {
+             "re": "\\b(nois|fragil|error|cold|cool|frozen|freez|early|experimental|immature|lab)\\w*",
+             "flags": "i"
+            }
+           ]
+          }
+         ],
+         "misconceptions": [
+          {
+           "id": "agree_faster",
+           "label": "Agreeing that it is faster at everything",
+           "rx": [
+            {
+             "re": "^\\s*(yes|yeah|yep|true|i agree|agree|correct|right)\\b",
+             "flags": "i"
+            },
+            {
+             "re": "\\b(is|are|will be|it'?s|they'?re)\\s+(just\\s+|simply\\s+)?(much\\s+)?(faster|quicker)\\s+(at|for|in)\\s+(everything|all)\\b",
+             "flags": "i"
+            }
+           ]
+          }
+         ],
+         "hints": [
+          "Here is a hint. Think about whether a quantum computer would help you send a WhatsApp message or edit a spreadsheet.",
+          "Another clue: quantum computers use qubits and interference, which is a different way of computing, not just a quicker one. Where does that help?",
+          "Let me be more direct. It computes differently, with qubits, and that only gives a speed-up on certain specific problems. Can you put that in your own words?"
+         ],
+         "model": "It is not a faster laptop: it computes in a different way, using qubits, superposition and interference, and that only gives a speed-up on certain specific problems, not on everyday tasks.",
+         "ack": "That is right: quantum computers work differently, using qubits, and they only help on particular problems, not on everything.",
+         "reteach": "Think of a tuning fork. Strike it near a piano and only the strings with the matching note start to ring, while every other string stays silent. A quantum algorithm is built so that the right answer rings out through interference, but that only works when the problem has the right structure, which is why most everyday computing gains nothing from it.",
+         "calibration": [
+          {
+           "answer": "Not really, it is only faster for certain types of problems, because it uses qubits and interference instead of normal bits.",
+           "expected": "correct"
+          },
+          {
+           "answer": "I'd say it works in a totally different way using quantum physics, and it only helps with specific problems like simulating molecules",
+           "expected": "correct"
+          },
+          {
+           "answer": "its not a faster laptop. qubits use superposition so its good at some special tasks but wont speed up email or games",
+           "expected": "correct"
+          },
+          {
+           "answer": "Quantum computers exploit entanglement and interference, so they beat normal computers only on particular problems such as factoring.",
+           "expected": "correct"
+          },
+          {
+           "answer": "It uses qubits instead of bits.",
+           "expected": "partial"
+          },
+          {
+           "answer": "No, it won't speed up everything, only certain problems.",
+           "expected": "partial"
+          },
+          {
+           "answer": "They are very fragile and need to be kept extremely cold, so not useful yet",
+           "expected": "partial"
+          },
+          {
+           "answer": "Yes, it is much faster at everything, so soon we will all have one at home.",
+           "expected": "incorrect"
+          },
+          {
+           "answer": "It's a laptop with a bigger battery and more RAM.",
+           "expected": "incorrect"
+          },
+          {
+           "answer": "idk",
+           "expected": "unclear"
+          }
+         ]
+        }
+       },
+       {
+        "id": "seg3",
+        "title": "Why AI and quantum computing meet",
+        "slide": {
+         "kind": "compare",
+         "heading": "A two-way relationship",
+         "columns": [
+          {
+           "title": "AI helping quantum",
+           "points": [
+            "Calibrating and controlling fragile qubits",
+            "Decoding errors fast enough to correct them",
+            "Designing better circuits and experiments"
+           ]
+          },
+          {
+           "title": "Quantum that may help AI and science",
+           "points": [
+            "Simulating molecules and materials",
+            "Some optimisation and sampling problems",
+            "Generating new scientific data for models"
+           ]
+          }
+         ],
+         "note": {
+          "tone": "info",
+          "text": "Most real work is hybrid: classical and quantum machines working together."
+         }
+        },
+        "speech": [
+         "Finally, why do these two fields keep appearing together? Partly it is marketing, and you should be wary of that. But there is also a genuine two-way relationship.",
+         "In one direction, AI already helps quantum computing. Machine-learning methods are used to calibrate and control fragile qubits, and to decode error signals quickly enough to correct mistakes.",
+         "In the other direction, quantum computers might one day help AI and science, for example by simulating molecules and materials, or by tackling some optimisation and sampling problems, often as one step inside a larger classical workflow.",
+         "That is the honest picture: a hybrid partnership with real research behind it, rather than a magic machine that makes AI suddenly superintelligent."
+        ],
+        "simpler": [
+         "Put simply, think of a skilled mechanic and a new kind of engine.",
+         "The mechanic, which is AI, helps keep the temperamental engine tuned and running.",
+         "And once the engine runs well, it may help with a few special journeys that ordinary engines struggle with."
+        ],
+        "checkpoint": {
+         "id": "cp3",
+         "mandatory": false,
+         "maxAttempts": 2,
+         "question": "Optional check: Give one way AI can help quantum computing, and one way quantum computing might one day help AI or science.",
+         "concepts": [
+          {
+           "id": "ai_for_q",
+           "label": "AI helps calibrate, control or correct errors in quantum hardware",
+           "required": true,
+           "ask": "how AI can help a quantum computer work better",
+           "rx": [
+            {
+             "re": "\\b(calibrat\\w*|decod\\w*|error[- ]?correct\\w*|nois\\w*|control\\w*|tune|tunes|tuning|fine[- ]tun\\w*)\\b",
+             "flags": "i"
+            },
+            {
+             "re": "\\b(find|fix|reduc|spot|detect|correct)\\w*\\b[^.]{0,20}\\b(errors?|mistakes?|faults?)\\b",
+             "flags": "i"
+            },
+            {
+             "re": "\\b(design|optimi[sz])\\w*\\b[^.]{0,20}\\b(circuits?|hardware|chips?|experiments?|qubits?)\\b",
+             "flags": "i"
+            }
+           ]
+          },
+          {
+           "id": "q_for_ai",
+           "label": "Quantum may help by simulating molecules or tackling some optimisation problems",
+           "required": true,
+           "ask": "what quantum computers might do for AI or science",
+           "rx": [
+            {
+             "re": "\\b(simulat\\w*|molecul\\w*|chemi\\w*|materials?|drugs?)\\b",
+             "flags": "i"
+            },
+            {
+             "re": "\\b(optimi[sz]\\w*|scheduling|routing|logistics)\\b",
+             "flags": "i"
+            },
+            {
+             "re": "\\b(sampl\\w*|quantum machine learning|qml)\\b",
+             "flags": "i"
+            },
+            {
+             "re": "\\b(speed|faster|accelerat)\\w*\\b[^.]{0,30}\\b(training|learning|models?|ai)\\b",
+             "flags": "i"
+            }
+           ]
+          },
+          {
+           "id": "hybrid",
+           "label": "They work together in hybrid classical and quantum workflows",
+           "required": false,
+           "ask": "how the two kinds of computer work together",
+           "rx": [
+            {
+             "re": "\\bhybrid\\b",
+             "flags": "i"
+            },
+            {
+             "re": "\\b(together|team\\w*|combin\\w*|partner\\w*)\\b",
+             "flags": "i"
+            }
+           ]
+          }
+         ],
+         "misconceptions": [
+          {
+           "id": "hype",
+           "label": "Quantum will not make AI conscious or superintelligent",
+           "rx": [
+            {
+             "re": "\\b(conscious\\w*|sentient|superintelligen\\w*|agi|replace (all )?(humans|people))\\b",
+             "flags": "i"
+            }
+           ]
+          }
+         ],
+         "hints": [
+          "Here is a hint. Qubits are fragile and full of errors. Could a system that learns patterns help keep them under control?",
+          "Another clue: quantum computers are naturally suited to simulating nature, such as molecules. How might that help science or AI?",
+          "Let me be more direct. AI can calibrate qubits and decode errors, and quantum computers might simulate molecules or help with some optimisation. Can you name one of each?"
+         ],
+         "model": "AI can help quantum computing by calibrating qubits and decoding errors in noisy hardware, and quantum computers might one day help science and AI by simulating molecules and materials or tackling some optimisation problems.",
+         "ack": "Well done: AI helps tame noisy quantum hardware, and quantum machines may in turn help with simulation or certain optimisation tasks.",
+         "reteach": "Think of a new irrigation system on a farm near Tamale. At first, sensors and smart software are needed just to keep the pumps balanced and spot leaks, which is AI helping the new technology. Once it runs reliably, the system can water crops that were never reachable before, which is the new technology helping the farm. AI and quantum have that same two-way relationship.",
+         "calibration": [
+          {
+           "answer": "AI can help calibrate the qubits and decode errors, and quantum computers might simulate molecules to make better training data for AI.",
+           "expected": "correct"
+          },
+          {
+           "answer": "machine learning can spot errors in the noisy hardware. quantum could help with optimisation problems like routing trucks",
+           "expected": "correct"
+          },
+          {
+           "answer": "AI tunes the control pulses, and later quantum might speed up some parts of training models.",
+           "expected": "correct"
+          },
+          {
+           "answer": "AI helps design better quantum circuits, and quantum chemistry simulations could help discover new drugs.",
+           "expected": "correct"
+          },
+          {
+           "answer": "AI can reduce errors in quantum computers.",
+           "expected": "partial"
+          },
+          {
+           "answer": "Quantum computers could simulate new materials for batteries.",
+           "expected": "partial"
+          },
+          {
+           "answer": "They can work together as a hybrid system.",
+           "expected": "partial"
+          },
+          {
+           "answer": "Quantum computers will make AI conscious and smarter than people.",
+           "expected": "incorrect"
+          },
+          {
+           "answer": "AI will replace quantum computers completely",
+           "expected": "incorrect"
+          },
+          {
+           "answer": "no idea",
+           "expected": "unclear"
+          }
+         ]
+        }
+       }
+      ],
+      "closing": [
+       "Excellent work today, {name}.",
+       "Let me summarise. Modern AI learns patterns from large amounts of data, and it runs on ordinary classical chips today.",
+       "Quantum computers are a different way of computing, using qubits and interference, and they only help on certain specific problems.",
+       "The two fields meet in a hybrid partnership: AI helps tame noisy quantum hardware, and quantum machines may one day help with simulation and some optimisation.",
+       "Next, watch the short video on what modern AI is and why its hunger for computing power matters. Well done."
+      ]
+     }
+    },
+    {
+     "id": "c9-L2",
+     "type": "video",
+     "title": "What Modern AI Is: Learning from Data, and Its Hunger for Computing Power",
+     "dur": 6,
+     "objectives": [
+      "Describe how machine learning and deep learning turn data into predictions",
+      "Explain why large AI models need so much computing power and energy",
+      "Recognise why this pressure drives interest in new kinds of hardware, including quantum"
+     ],
+     "chips": [
+      "What is the difference between machine learning and deep learning?",
+      "Why does training a large model cost so much?",
+      "Will quantum computers make AI cheaper to run?"
+     ],
+     "chapters": [
+      {
+       "title": "AI is already around you",
+       "slide": {
+        "kind": "cards",
+        "heading": "Everyday AI across Africa",
+        "cards": [
+         {
+          "label": "Mobile money",
+          "text": "Fraud checks on payments in seconds"
+         },
+         {
+          "label": "Agriculture",
+          "text": "Phone apps that spot crop disease from a photo"
+         },
+         {
+          "label": "Language",
+          "text": "Translation and speech tools for local languages"
+         },
+         {
+          "label": "Health",
+          "text": "Software that helps read scans and triage cases"
+         }
+        ]
+       },
+       "narration": [
+        "Before we talk about quantum computing, it helps to be precise about artificial intelligence, because the two are often blurred together in headlines.",
+        "If you have sent money from your phone in Nairobi, asked an app to identify a diseased cassava leaf, or used automatic translation, you have already used AI.",
+        "None of these systems run on quantum computers. They run on ordinary chips in phones and data centres, and they work because they have learnt from data.",
+        "In this video I want to explain what that learning means, why modern AI has become so hungry for computing power, and why that hunger has made people curious about quantum machines."
+       ]
+      },
+      {
+       "title": "How machine learning learns",
+       "slide": {
+        "kind": "steps",
+        "heading": "From data to prediction",
+        "steps": [
+         {
+          "title": "Data",
+          "sub": "Many examples, often labelled with the right answer"
+         },
+         {
+          "title": "Model",
+          "sub": "A mathematical function with adjustable numbers"
+         },
+         {
+          "title": "Training",
+          "sub": "Adjust the numbers to reduce mistakes on examples"
+         },
+         {
+          "title": "Prediction",
+          "sub": "Apply what was learnt to new, unseen cases"
+         }
+        ]
+       },
+       "narration": [
+        "Machine learning is the part of AI that learns from examples rather than following rules written by hand.",
+        "Imagine a dataset of a hundred thousand past loan applications from a microfinance lender, each one marked as repaid or not repaid. These numbers are illustrative, but the idea is general.",
+        "The model starts with random internal numbers, called parameters. During training it makes a guess for each example, measures how wrong it was, and nudges its parameters to be a little less wrong next time.",
+        "Repeat that millions of times and the model captures patterns in the data. Then it can score a new application it has never seen before.",
+        "The important lesson is that the model is only as good as its data. If the examples are unrepresentative, for instance mostly urban borrowers, the predictions for rural borrowers may be poor or unfair.",
+        "This idea of learning from examples is the same whether the model recognises speech in Yoruba, predicts maize yields, or reads handwriting on a delivery note."
+       ]
+      },
+      {
+       "title": "Deep learning and large language models",
+       "slide": {
+        "kind": "bullets",
+        "heading": "Why models got so big",
+        "points": [
+         "Neural networks stack many layers of simple calculations",
+         "Large language models have billions of parameters",
+         "They are trained on enormous collections of text",
+         "Each answer requires billions of multiplications"
+        ]
+       },
+       "narration": [
+        "Deep learning uses neural networks, which stack many layers of simple calculations. Each layer transforms its input a little, and together they can learn very rich patterns in images, sound and text.",
+        "Large language models, the technology behind modern chat assistants, are deep networks with billions of parameters, trained on huge collections of text to predict the next word.",
+        "Every time such a model answers a question, it performs billions of multiplications and additions. Training it in the first place takes far more, often weeks on thousands of specialised chips.",
+        "So the progress of AI over the past decade has been driven not only by clever ideas, but by brute computing power and very large datasets.",
+        "The same recipe also produces image models that can examine a photo of a leaf or an X-ray, which is why deep learning has spread into so many fields so quickly.",
+        "It is worth remembering that a bigger model is not automatically a better one. A smaller model trained on good, local data often beats a giant general model on a specific task."
+       ]
+      },
+      {
+       "title": "The cost of compute",
+       "slide": {
+        "kind": "stat",
+        "heading": "The scale of AI computing (illustrative)",
+        "stats": [
+         {
+          "value": "Billions",
+          "label": "parameters in a large language model"
+         },
+         {
+          "value": "Weeks",
+          "label": "of training on thousands of chips"
+         },
+         {
+          "value": "Megawatts",
+          "label": "of power for a large data centre"
+         }
+        ],
+        "note": {
+         "tone": "info",
+         "text": "Round, illustrative orders of magnitude, not measured figures."
+        }
+       },
+       "narration": [
+        "That computing power has real costs. Large data centres draw megawatts of electricity and need cooling, reliable grids and fast connections.",
+        "For many African countries this is a practical barrier. Power cuts, expensive bandwidth and the cost of imported hardware make it hard to train or even host large models locally.",
+        "It also raises questions of sovereignty. If every request must travel to a data centre on another continent, sensitive data about citizens and businesses leaves the country.",
+        "This is why researchers are working hard on making AI more efficient, through smaller models, better algorithms and a technique called quantization, which we cover later in the course.",
+        "There is an environmental side too. The energy used by data centres has a carbon cost, and cooling often uses large amounts of water, which matters in regions facing drought."
+       ]
+      },
+      {
+       "title": "Why people look to quantum",
+       "slide": {
+        "kind": "compare",
+        "heading": "Two different answers to the compute problem",
+        "columns": [
+         {
+          "title": "Efficiency today",
+          "points": [
+           "Smaller, specialised models",
+           "Quantization and better chips",
+           "Works on existing hardware"
+          ]
+         },
+         {
+          "title": "Quantum, longer term",
+          "points": [
+           "New way of computing for specific problems",
+           "Not a general speed-up for AI",
+           "Still experimental and noisy"
+          ]
+         }
+        ]
+       },
+       "narration": [
+        "Faced with this hunger for computing power, it is natural to ask whether quantum computers could help. It is a fair question, but the honest answer needs care.",
+        "Quantum computers are not general-purpose accelerators. They are unlikely to make everyday AI tasks, like answering a chat message, faster or cheaper in the foreseeable future.",
+        "Where they may help is on specific kinds of problems, such as simulating molecules or some optimisation tasks, which can feed into AI and scientific work.",
+        "For the next several years, the biggest gains in AI efficiency will almost certainly come from classical methods, and quantum computing should be seen as a longer-term, specialised tool.",
+        "So when someone tells you that quantum computing will soon make chat assistants cheap, you now have the background to ask the right follow-up questions."
+       ]
+      },
+      {
+       "title": "Recap",
+       "slide": {
+        "kind": "bullets",
+        "heading": "Key points",
+        "points": [
+         "AI learns patterns from data and runs on classical chips",
+         "Modern models are huge and need enormous compute and energy",
+         "Quantum is a specialised, longer-term tool, not a general fix"
+        ]
+       },
+       "narration": [
+        "To recap, machine learning learns patterns from data, and deep learning scales that idea up to models with billions of parameters.",
+        "That scale makes AI hungry for computing power and energy, which is a particular challenge across much of Africa.",
+        "Quantum computing is one long-term response for specific problems, but not a general fix, and in the next lesson we look at what it really is."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c9-L3",
+     "type": "reading",
+     "title": "Separating Signal from Hype: What Quantum Computers Can and Cannot Do",
+     "dur": 10,
+     "objectives": [
+      "Correct four common myths about quantum computing",
+      "List the application areas with the strongest scientific case",
+      "Describe the main hardware approaches and their current limits",
+      "Apply a checklist to evaluate quantum computing claims"
+     ],
+     "chips": [
+      "Has quantum advantage already been achieved?",
+      "Which type of quantum hardware will win?",
+      "How do I tell if a quantum start-up is overselling?"
+     ],
+     "body": "Few technologies attract as much excitement, and as much confusion, as quantum computing. Headlines promise machines that will cure diseases, crack every password and make artificial intelligence superhuman. Some of those claims rest on real science; many stretch it beyond recognition. This reading gives you a practical way to separate the signal from the hype, so that you can discuss quantum computing confidently with colleagues, managers or investors without either dismissing it or overselling it.\n\n## Four common myths\n\n**Myth 1: A quantum computer is a much faster ordinary computer.** It is not. A quantum computer works on different principles, using qubits, superposition, interference and entanglement. It offers large speed-ups only for problems with a particular mathematical structure. For word processing, web browsing, databases, video streaming and most business software, it offers no advantage at all, and it is far slower and more expensive per operation.\n\n**Myth 2: It tries every possible answer at once and picks the best.** This is the most widespread misunderstanding. A register of qubits can be in a superposition linked to many possible values, but when you measure it you get just one result, chosen by probability. The skill of quantum algorithm design lies in using interference so that wrong answers cancel and the right answer becomes likely. That only works for some problems.\n\n**Myth 3: Quantum computers will soon replace laptops and data centres.** Even optimistic roadmaps see quantum computers as specialised co-processors, reached through the cloud and used alongside classical machines for particular steps of a calculation. Your phone, your bank's core systems and today's AI models will keep running on classical hardware.\n\n**Myth 4: All encryption is about to be broken.** A large, error-corrected quantum computer running Shor's algorithm would break widely used public-key schemes such as RSA and elliptic-curve cryptography. No such machine exists today, and estimates of when one might exist vary widely. The threat is real enough that organisations should prepare now, which we cover in Module 3, but it is not an overnight collapse, and symmetric encryption such as AES with 256-bit keys is expected to remain secure.\n\n## What quantum computers are genuinely good for\n\nResearchers broadly agree on a short list of areas where quantum computers have a strong theoretical case:\n\n1. **Simulating quantum systems.** Molecules, materials and chemical reactions follow quantum rules. Simulating them exactly on classical computers becomes impossibly expensive as they grow, while quantum computers can represent them naturally. This is the most widely expected source of early, genuine value.\n2. **Certain structured mathematical problems.** Factoring large numbers and related problems used in cryptography, solved by Shor's algorithm, are the best-known examples of exponential speed-up.\n3. **Unstructured search and estimation.** Grover's algorithm and related methods give a quadratic speed-up, useful in principle for some search, sampling and risk-estimation tasks, though the practical gain is smaller.\n4. **Possibly some optimisation and machine-learning tasks.** These are active research areas. Results so far are promising in small experiments but have not shown a clear advantage over the best classical methods at useful scale.\n\n## Where the technology stands today\n\nSeveral hardware approaches are being developed in parallel, each with strengths and weaknesses:\n\n| Approach | How qubits are made | Notable trait |\n|---|---|---|\n| Superconducting circuits | Tiny electrical circuits cooled close to absolute zero | Fast operations, need large refrigerators |\n| Trapped ions | Individual charged atoms held by electric fields | High accuracy, slower operations |\n| Neutral atoms | Atoms held in place by focused laser beams | Can arrange large numbers of qubits |\n| Photonic | Particles of light travelling through optical circuits | Can work closer to room temperature |\n\nToday's devices range from tens to around a few thousand physical qubits, depending on the technology. All of them are **noisy**: qubits lose their quantum state quickly and every operation has a small chance of error. This period is often called the noisy intermediate-scale quantum era, or NISQ era. Demonstrations of so-called quantum advantage have so far involved carefully chosen tasks, such as sampling random circuits, that have no direct practical use, and some of those results have later been matched or challenged by improved classical methods.\n\n> **Plain-language summary:** quantum computers are real, improving steadily, and scientifically important, but today they are research instruments, not business tools.\n\n## Worked example: reading a headline critically\n\nSuppose a news site publishes this illustrative headline: *\"New quantum computer is a million times faster than supercomputers, set to transform African agriculture.\"*\n\nHere is how to analyse it, step by step:\n\n1. **Faster at what?** Look for the specific task. If it is a sampling or benchmark task with no practical application, the comparison says little about agriculture.\n2. **Compared with which classical method?** A fair comparison uses the best known classical algorithm on good hardware, not a slow or outdated one.\n3. **How big was the problem?** Many demonstrations use problem sizes that classical computers can also handle. Ask whether the result scales.\n4. **What is the path to the application?** Agriculture might benefit through better fertiliser catalysts or crop chemistry, discovered via simulation. That is plausible, but it requires error-corrected machines and years of work. A credible article would say so.\n5. **Who is making the claim?** Press releases from companies seeking investment deserve more scrutiny than peer-reviewed papers or independent reviews.\n\nAfter this analysis, a fair rewrite might read: *\"Quantum device completes a specialised benchmark task faster than a classical simulation; researchers hope future machines could help discover better fertiliser catalysts.\"* Less exciting, but far more useful.\n\n## A checklist for any quantum claim\n\nWhen you hear a claim about quantum computing, whether in a news story, a vendor pitch or a policy paper, ask:\n\n- Is the speed-up **proven** mathematically, **demonstrated** experimentally, or only **hoped for**?\n- Was it shown on a **real problem** of useful size, or a toy example?\n- Was the comparison against the **best classical method**?\n- Does the claim depend on **error-corrected** hardware that does not exist yet?\n- What would it **cost**, including cloud access, skills and integration with existing systems?\n\nThese questions are not about being negative. They are about making sure scarce money, talent and attention go to work that will pay off.\n\n## Key takeaways\n\n- Quantum computers use a different way of computing and help only on specific, structured problems.\n- They do not try every answer at once; interference makes the right answer likely.\n- Simulation of molecules and materials is the strongest expected early application.\n- Today's machines are small, noisy research tools from several competing hardware approaches.\n- Judge every claim by what was demonstrated, at what size, and against which classical competitor.\n\n## Check your understanding\n\n1. Why is \"a quantum computer tries every answer at once\" misleading?\n*Answer:* Measurement returns a single result chosen by probability, so the power comes from interference that makes the right answer likely, which only works for problems with suitable structure.\n2. Name the application area most experts see as the strongest early case for quantum computing, and explain why.\n*Answer:* Simulating molecules and materials, because they obey quantum rules that classical computers struggle to model exactly as systems grow.\n3. A vendor claims its quantum service will cut a logistics company's delivery costs immediately. What two questions would you ask first?\n*Answer:* For example: has it been shown to beat the best classical optimisation solver on a problem of real size, and does the claim depend on hardware that does not yet exist?\n"
+    }
+   ]
+  },
+  {
+   "id": "m2",
+   "title": "Module 2 · Qubits, Superposition, Entanglement and Quantum Algorithms",
+   "items": [
+    {
+     "id": "c9-L4",
+     "type": "video",
+     "title": "Qubits, Superposition and Entanglement, Explained Simply",
+     "dur": 6,
+     "objectives": [
+      "Explain how a qubit differs from a classical bit",
+      "Describe superposition and measurement without the 'both at once' myth",
+      "Explain why interference and entanglement give quantum computers their power",
+      "Recognise why more qubits do not simply mean more answers you can read out"
+     ],
+     "chips": [
+      "Is a qubit really zero and one at the same time?",
+      "What happens when you measure a qubit?",
+      "Can entanglement send messages faster than light?"
+     ],
+     "chapters": [
+      {
+       "title": "Bits and qubits",
+       "slide": {
+        "kind": "compare",
+        "heading": "Bit versus qubit",
+        "columns": [
+         {
+          "title": "Classical bit",
+          "points": [
+           "Always exactly 0 or 1",
+           "Read it as often as you like",
+           "Copied freely"
+          ]
+         },
+         {
+          "title": "Qubit",
+          "points": [
+           "Described by two amplitudes",
+           "Measurement gives 0 or 1 with set probabilities",
+           "Cannot be copied"
+          ]
+         }
+        ]
+       },
+       "narration": [
+        "Every photo, message and mobile money balance on your phone is stored as bits, tiny switches that are either zero or one. A classical computer works by flipping huge numbers of these switches according to precise rules.",
+        "A quantum computer uses qubits instead. A qubit can be built from many physical things, such as a tiny superconducting circuit cooled close to absolute zero, a single trapped atom, or a particle of light.",
+        "What makes a qubit different is not that it is smaller or faster. It is that its state is described by quantum physics, which follows rules that have no everyday equivalent.",
+        "I will avoid equations, but I will try to be accurate, because many popular explanations are misleading in ways that matter.",
+        "A useful habit is to separate three things: what the hardware physically is, what the mathematics says about its state, and what you can actually observe when you measure it."
+       ]
+      },
+      {
+       "title": "Superposition and measurement",
+       "slide": {
+        "kind": "steps",
+        "heading": "What superposition really means",
+        "steps": [
+         {
+          "title": "Prepare",
+          "sub": "The qubit gets an amplitude for 0 and for 1"
+         },
+         {
+          "title": "Compute",
+          "sub": "Gates change those amplitudes"
+         },
+         {
+          "title": "Measure",
+          "sub": "You see just 0 or 1, by probability"
+         },
+         {
+          "title": "State is gone",
+          "sub": "Measurement replaces the superposition"
+         }
+        ],
+        "note": {
+         "tone": "warn",
+         "text": "Superposition is not secretly trying every answer and reading them all."
+        }
+       },
+       "narration": [
+        "You will often hear that a qubit is zero and one at the same time. That is a convenient shorthand, but it hides the key detail.",
+        "A qubit in superposition is described by two numbers called amplitudes, one linked to zero and one linked to one. They tell us the probabilities of each outcome when we measure.",
+        "When you measure the qubit, you never see a blend. You get a plain zero or a plain one, and the superposition is gone.",
+        "Prepare and measure a qubit in an even superposition many times, and you will see roughly half zeros and half ones.",
+        "So superposition is not a way to store two answers and read both. It is a richer kind of state that a quantum algorithm can manipulate before the final measurement.",
+        "Another subtle point is that you cannot simply copy a qubit's unknown state, unlike a classical bit. This rule shapes everything from error correction to quantum security."
+       ]
+      },
+      {
+       "title": "Interference: the real trick",
+       "slide": {
+        "kind": "bullets",
+        "heading": "Why interference matters",
+        "points": [
+         "Amplitudes can be positive or negative, like waves",
+         "Waves can add up or cancel out",
+         "Algorithms steer amplitudes so wrong answers cancel",
+         "Right answers become likely when you measure"
+        ]
+       },
+       "narration": [
+        "If superposition alone were the trick, a quantum computer would just be a very expensive random number generator. The real source of power is interference.",
+        "Amplitudes behave a bit like waves on the surface of a lagoon or the sea at Cape Coast. When two waves meet crest to crest they grow, and when a crest meets a trough they cancel.",
+        "A quantum algorithm is a carefully designed sequence of operations, called gates, that steers the amplitudes so that the paths leading to wrong answers cancel out, while those leading to the right answer reinforce.",
+        "When you finally measure, the right answer comes out with high probability. Designing that choreography is hard, and it only works for problems with special mathematical structure.",
+        "If the structure is missing, the waves do not line up in a helpful way, and the quantum computer does no better than guessing. That is the main reason quantum speed-ups are rare."
+       ]
+      },
+      {
+       "title": "Entanglement",
+       "slide": {
+        "kind": "cards",
+        "heading": "Entanglement in plain words",
+        "cards": [
+         {
+          "label": "Linked qubits",
+          "text": "Two or more qubits share one combined state"
+         },
+         {
+          "label": "Correlated results",
+          "text": "Measuring one tells you about the other"
+         },
+         {
+          "label": "No messaging",
+          "text": "It cannot send information faster than light"
+         },
+         {
+          "label": "A resource",
+          "text": "Algorithms and error correction depend on it"
+         }
+        ]
+       },
+       "narration": [
+        "The third idea is entanglement. When qubits are entangled, you can no longer describe each one on its own. They share a single combined state.",
+        "If you measure entangled qubits, their results are correlated in ways that no classical system of hidden instructions can fully explain. This has been confirmed in many careful experiments.",
+        "A common myth is that entanglement lets you send messages instantly across the world. It does not. Each side sees random-looking results, and the correlation only appears when the two records are compared through normal communication.",
+        "For computing, entanglement is a resource. It lets a group of qubits represent patterns that no collection of independent qubits could, and it is essential both for algorithms and for error correction.",
+        "A helpful image, though imperfect, is a pair of gloves posted in separate boxes, one to Nairobi and one to Johannesburg. Opening one box tells you about the other instantly, but nothing has travelled between them.",
+        "Quantum entanglement is stranger than the gloves, because the outcomes were not fixed in advance, yet it shares that key feature: no usable message is sent."
+       ]
+      },
+      {
+       "title": "Why more qubits matter, and their limits",
+       "slide": {
+        "kind": "stat",
+        "heading": "Growth of the quantum state (exact maths)",
+        "stats": [
+         {
+          "value": "2",
+          "label": "amplitudes for 1 qubit"
+         },
+         {
+          "value": "1,024",
+          "label": "amplitudes for 10 qubits"
+         },
+         {
+          "value": "About a million billion",
+          "label": "amplitudes for 50 qubits"
+         }
+        ]
+       },
+       "narration": [
+        "Here is why researchers are excited. Describing the state of n qubits takes two to the power n amplitudes. Ten qubits need about a thousand numbers, and fifty qubits need about a million billion.",
+        "That is why simulating even modest quantum systems on a classical computer becomes impossibly hard, and why nature's own quantum systems, like molecules, are so difficult to model.",
+        "But remember the catch. You cannot read all those amplitudes out. Each measurement gives you just one string of zeros and ones, so the art is in using interference to make the useful answer likely.",
+        "And real qubits are fragile. Heat, vibration and stray signals disturb them, causing errors, which is the biggest practical challenge in the field today."
+       ]
+      },
+      {
+       "title": "Recap",
+       "slide": {
+        "kind": "bullets",
+        "heading": "Key points",
+        "points": [
+         "Qubits hold amplitudes; measurement gives a single 0 or 1",
+         "Interference makes right answers likely and wrong ones cancel",
+         "Entanglement links qubits but cannot send messages"
+        ]
+       },
+       "narration": [
+        "To recap, a qubit is described by amplitudes, and measuring it gives a single zero or one with set probabilities.",
+        "Quantum algorithms use interference to make correct answers likely, and entanglement links qubits into states no classical bits can mimic.",
+        "Next, we look at the actual algorithms that use these ideas, and at what they can and cannot do."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c9-L5",
+     "type": "video",
+     "title": "Quantum Algorithms: Shor, Grover and Hybrid Variational Methods",
+     "dur": 6,
+     "objectives": [
+      "Explain what Shor's algorithm does and why it matters for encryption",
+      "Describe the size of the speed-up from Grover's algorithm",
+      "Explain how hybrid variational algorithms split work between classical and quantum machines",
+      "Distinguish proven speed-ups from hoped-for ones"
+     ],
+     "chips": [
+      "Can Shor's algorithm break my bank's encryption today?",
+      "Why is Grover's speed-up called quadratic?",
+      "What does variational mean in this context?"
+     ],
+     "chapters": [
+      {
+       "title": "What makes a quantum algorithm",
+       "slide": {
+        "kind": "bullets",
+        "heading": "Ingredients of a quantum algorithm",
+        "points": [
+         "A problem with hidden mathematical structure",
+         "Gates that create superposition and entanglement",
+         "Interference that boosts the right answer",
+         "Measurement, often repeated many times"
+        ]
+       },
+       "narration": [
+        "In the last lesson we met qubits, superposition, interference and entanglement. Now let us see how they are combined into algorithms, which are step-by-step recipes for solving a problem.",
+        "A quantum algorithm only beats the best classical method when the problem has some hidden structure that interference can exploit. Most problems do not.",
+        "That is why the list of algorithms with a proven, large speed-up is surprisingly short. I will cover the two most famous, Shor's and Grover's, and then the hybrid methods that run on today's machines.",
+        "As we go, keep asking one question: is this speed-up proven, or only hoped for?",
+        "It helps to remember that most algorithms run on a quantum computer only for one hard step, with ordinary classical computers handling the preparation before and the interpretation after."
+       ]
+      },
+      {
+       "title": "Shor's algorithm and factoring",
+       "slide": {
+        "kind": "steps",
+        "heading": "Shor's algorithm in outline",
+        "steps": [
+         {
+          "title": "The problem",
+          "sub": "Find the prime factors of a very large number"
+         },
+         {
+          "title": "The trick",
+          "sub": "Turn factoring into finding a repeating period"
+         },
+         {
+          "title": "Quantum step",
+          "sub": "Interference reveals the period efficiently"
+         },
+         {
+          "title": "Classical finish",
+          "sub": "Ordinary maths turns the period into factors"
+         }
+        ],
+        "note": {
+         "tone": "warn",
+         "text": "Needs large, error-corrected machines that do not exist yet."
+        }
+       },
+       "narration": [
+        "Shor's algorithm, published in 1994, finds the prime factors of a very large number. That sounds abstract, but much of the public-key encryption that protects online banking and mobile money relies on factoring being impractically slow.",
+        "Classically, the best known methods slow down dramatically as the number gets bigger. Shor's algorithm turns factoring into finding a repeating pattern, a period, which interference can reveal efficiently.",
+        "This is an exponential speed-up, and it is one of the strongest results in the field. A large enough, reliable quantum computer could break widely used schemes such as RSA and elliptic-curve cryptography.",
+        "The key words are large and reliable. Published estimates suggest it would take hundreds of thousands to millions of physical qubits with error correction, far beyond any machine today.",
+        "Even so, it is the reason the world is already moving to new, post-quantum forms of cryptography.",
+        "Notice also that Shor's algorithm is not a general code-breaker. It targets specific mathematical problems, and new encryption methods have been designed precisely so that it does not apply to them."
+       ]
+      },
+      {
+       "title": "Grover's algorithm and search",
+       "slide": {
+        "kind": "formula",
+        "heading": "Grover's quadratic speed-up",
+        "formula": "classical checks about N  versus  quantum steps about square root of N",
+        "points": [
+         "Searching 1 million unsorted items: about 1,000 quantum steps",
+         "Useful, but far smaller than Shor's speed-up",
+         "Effectively halves the strength of symmetric keys"
+        ]
+       },
+       "narration": [
+        "Grover's algorithm tackles a different problem: finding a marked item in a large, unstructured collection, when the only way to check is to test each candidate.",
+        "Classically, with a million candidates, you may need to check up to a million of them. Grover's algorithm needs only about a thousand quantum steps, the square root. This is called a quadratic speed-up.",
+        "That is real and proven, but much more modest than Shor's. And because each quantum step is far slower and costlier than a classical one, the practical advantage only appears for very large problems on very good hardware.",
+        "For security, Grover's algorithm effectively halves the strength of symmetric keys, which is why moving to longer keys, such as two hundred and fifty-six bits, is considered a sufficient defence.",
+        "A simple way to picture it is looking for one name in a phone book whose pages have been shuffled. Grover lets you find it with far fewer looks, but you still have to look."
+       ]
+      },
+      {
+       "title": "Hybrid variational algorithms",
+       "slide": {
+        "kind": "steps",
+        "heading": "The hybrid loop",
+        "steps": [
+         {
+          "title": "Quantum circuit",
+          "sub": "A short circuit with adjustable settings"
+         },
+         {
+          "title": "Measure",
+          "sub": "Estimate a cost, such as a molecule's energy"
+         },
+         {
+          "title": "Classical optimiser",
+          "sub": "Choose better settings, like training a model"
+         },
+         {
+          "title": "Repeat",
+          "sub": "Loop until the cost stops improving"
+         }
+        ]
+       },
+       "narration": [
+        "Shor's algorithm needs machines we do not yet have. So for today's small, noisy devices, researchers have developed hybrid variational algorithms.",
+        "The idea will feel familiar from machine learning. A short quantum circuit has adjustable settings, like a neural network's parameters, and a classical computer keeps tuning them to improve a cost measured on the quantum computer.",
+        "One example is the variational quantum eigensolver, which estimates the energy of a molecule. Another is the quantum approximate optimisation algorithm, aimed at problems like scheduling or routing.",
+        "These methods are a genuine bridge between AI and quantum computing. But honesty matters: for problems of practical size, none has yet been shown to clearly beat the best classical methods.",
+        "They are attractive because they use short circuits that finish before noise ruins the calculation, which suits the imperfect machines we have today.",
+        "But they inherit some of the difficulties of machine learning, such as training that can stall on flat, featureless landscapes where the optimiser cannot tell which way to go."
+       ]
+      },
+      {
+       "title": "Honest limits",
+       "slide": {
+        "kind": "compare",
+        "heading": "Proven versus hoped-for",
+        "columns": [
+         {
+          "title": "Proven speed-ups",
+          "points": [
+           "Shor: factoring, exponential",
+           "Grover: search, quadratic",
+           "Simulating quantum systems"
+          ]
+         },
+         {
+          "title": "Still uncertain",
+          "points": [
+           "Variational methods at useful scale",
+           "General optimisation",
+           "Most quantum machine learning"
+          ]
+         }
+        ]
+       },
+       "narration": [
+        "So where does this leave us? We have a small set of algorithms with proven speed-ups, and a larger set of promising ideas whose practical value is still being tested.",
+        "There are also hidden costs. Loading large classical datasets into a quantum computer can be slow, and reading out answers requires many repeated runs, which can eat up a theoretical advantage.",
+        "Meanwhile, classical algorithms keep improving. More than once, a claimed quantum advantage has later been matched by a clever classical method.",
+        "None of this means quantum computing is a dead end. It means you should judge each claim by what has been demonstrated, at what size, and against which classical competitor."
+       ]
+      },
+      {
+       "title": "Recap",
+       "slide": {
+        "kind": "bullets",
+        "heading": "Key points",
+        "points": [
+         "Shor: exponential speed-up for factoring, threatens today's public-key crypto",
+         "Grover: quadratic speed-up for unstructured search",
+         "Hybrid variational methods run today but lack proven advantage"
+        ]
+       },
+       "narration": [
+        "To recap, Shor's algorithm offers an exponential speed-up for factoring and is the reason post-quantum cryptography matters.",
+        "Grover's algorithm gives a quadratic speed-up for search, which is useful but modest.",
+        "Hybrid variational algorithms pair a quantum circuit with a classical optimiser, and they are promising but not yet proven at useful scale."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c9-L6",
+     "type": "reading",
+     "title": "The NISQ Era: Noise, Error Correction and Honest Limits",
+     "dur": 9,
+     "objectives": [
+      "Explain why decoherence and gate errors limit quantum calculations",
+      "Show with simple arithmetic how small error rates compound",
+      "Distinguish physical from logical qubits in error correction",
+      "Describe how AI already helps quantum engineering"
+     ],
+     "chips": [
+      "What does NISQ stand for?",
+      "Why can't quantum computers just copy qubits to fix errors?",
+      "How many physical qubits make one logical qubit?"
+     ],
+     "body": "In the previous videos you met qubits and the algorithms that use them. This reading explains the biggest obstacle between today's machines and useful quantum computing: noise. Understanding noise, and the strategy for overcoming it called quantum error correction, will help you read roadmaps and announcements with a realistic eye.\n\n## Why qubits are fragile\n\nA qubit's power comes from its delicate quantum state. Unfortunately, that same delicacy makes it easy to disturb. Heat, vibration, stray electromagnetic signals and tiny imperfections in materials all nudge the state in random ways. Two problems follow:\n\n- **Decoherence.** Over time, the qubit loses its quantum behaviour and starts acting like an ordinary, uncertain bit. Depending on the technology, this can happen within microseconds to seconds.\n- **Gate errors.** Every operation applied to a qubit is slightly imperfect. Good devices today have error rates per operation that are small, but not small enough for long calculations.\n\nThis is why many machines are kept in large refrigerators colder than outer space, or in ultra-high vacuum chambers, and why controlling them requires precise electronics and lasers.\n\n## Worked example: how small errors add up\n\nImagine an illustrative quantum processor where each operation succeeds 99.9 per cent of the time, which is a failure rate of one in a thousand. That sounds excellent. Now consider a calculation that needs a long sequence of operations.\n\n| Number of operations | Chance that none fails (approx.) |\n|---|---|\n| 100 | 90 per cent |\n| 1,000 | 37 per cent |\n| 10,000 | Less than 0.01 per cent |\n\nThe figures come from multiplying 0.999 by itself once for each operation. Useful algorithms, such as Shor's algorithm for numbers used in real encryption, need billions of operations or more. Without a way to fix errors as they happen, the result would be pure noise.\n\n> **The lesson:** improving hardware alone cannot get us to large, useful calculations. We need error correction.\n\n## The NISQ era\n\nA term coined in 2018 describes where we are now: the **noisy intermediate-scale quantum** era, or NISQ. \"Intermediate-scale\" refers to machines with tens to a few thousand physical qubits; \"noisy\" means they have no full error correction.\n\nIn the NISQ era, researchers try to get value from short circuits that finish before noise takes over. The hybrid variational algorithms you met in the previous video were designed for exactly this situation. They also use **error mitigation**, a set of techniques that estimate and partly cancel the effect of noise afterwards, at the cost of running each circuit many more times.\n\nThe honest record so far is that NISQ machines have been excellent for learning, benchmarking and physics experiments, but have not yet delivered a clear practical advantage on a real-world problem compared with the best classical methods.\n\n## Quantum error correction\n\nClassical computers protect data by copying it: store a bit three times and take a majority vote. Quantum mechanics forbids copying an unknown quantum state, so error correction has to be cleverer.\n\nThe idea is to spread the information of one **logical qubit** across many **physical qubits** in an entangled pattern. Extra measurements, called syndrome measurements, reveal *whether and where* an error happened without revealing the stored information itself. A fast classical computer, called a decoder, interprets these signals and decides which correction to apply.\n\nThree points matter for anyone reading roadmaps:\n\n1. **Overhead is large.** Depending on the hardware quality and the code used, one reliable logical qubit may need from dozens to around a thousand physical qubits. These are illustrative ranges, and they are shrinking as research progresses.\n2. **There is a threshold.** Error correction only helps if the physical error rate is already below a certain level. Above it, adding more qubits makes things worse; below it, larger codes make errors rarer. Several research groups have recently reported experiments operating below this threshold, an important milestone.\n3. **Speed matters.** The decoder must keep up in real time, which is one place where AI and specialised classical hardware are already contributing.\n\n## Where AI helps the quantum effort\n\nThe relationship between AI and quantum computing is clearest here, in the engineering:\n\n- **Calibration:** machine-learning methods help tune the many control settings of a quantum processor, a task that would take people far too long by hand.\n- **Decoding:** neural networks have been trained to interpret error signals, sometimes outperforming hand-designed decoders in experiments.\n- **Design:** AI tools help search for better circuit layouts, pulse shapes and even new error-correcting codes.\n\nThis is a good example of AI as a practical, present-day partner to quantum computing, rather than the other way round.\n\n## From NISQ to fault tolerance\n\nIt helps to think of three broad stages, with no fixed dates:\n\n1. **NISQ:** noisy devices, short circuits, error mitigation; useful for research and learning.\n2. **Early fault tolerance:** a handful to hundreds of logical qubits; first demonstrations of useful chemistry or physics simulations beyond classical reach.\n3. **Full fault tolerance:** thousands of logical qubits or more; algorithms such as Shor's become practical at cryptographic scale.\n\nCompanies publish roadmaps with target years for these stages. Treat them as goals rather than promises: timelines in this field have often slipped, though progress has also sometimes surprised sceptics.\n\n## Key takeaways\n\n- Qubits are fragile: decoherence and gate errors limit how long a calculation can run.\n- Small error rates compound quickly; long algorithms are impossible without error correction.\n- The NISQ era relies on short circuits, hybrid algorithms and error mitigation.\n- Error correction spreads one logical qubit across many physical qubits, with large overhead.\n- AI already helps quantum computing through calibration, decoding and design.\n- Roadmap dates are goals, not guarantees.\n\n## Check your understanding\n\n1. Using the illustrative figures above, why does a 99.9 per cent success rate per operation still limit quantum computers?\n*Answer:* Because errors compound: after about a thousand operations there is only roughly a 37 per cent chance that none has failed, while useful algorithms need vastly more operations.\n2. What is the difference between a physical qubit and a logical qubit?\n*Answer:* A physical qubit is an actual hardware qubit; a logical qubit is a more reliable qubit encoded across many physical qubits using error correction.\n3. Give one way AI is helping quantum computers today.\n*Answer:* For example, machine learning is used to calibrate control settings or to decode error signals quickly for error correction.\n"
+    },
+    {
+     "id": "c9-L7",
+     "type": "quiz",
+     "title": "Quiz 1: AI, Qubits and Quantum Algorithms",
+     "dur": 12,
+     "quiz": {
+      "time": 12,
+      "weight": 15,
+      "questions": [
+       {
+        "q": "How does a typical machine-learning fraud detector for mobile money learn its job?",
+        "o": [
+         "Programmers write a rule for every possible type of fraud",
+         "It is trained on many past labelled transactions and learns patterns that predict fraud",
+         "It runs on a quantum computer that checks every transaction at once",
+         "It copies decisions from a central bank database"
+        ],
+        "a": 1,
+        "ex": "Machine learning adjusts model parameters to capture patterns in labelled examples, then applies them to new cases."
+       },
+       {
+        "q": "Which statement about quantum computers is most accurate?",
+        "o": [
+         "They are faster than laptops at every task",
+         "They will replace data centres within a few years",
+         "They offer speed-ups only on problems with suitable mathematical structure",
+         "They store every possible answer and let you read them all out"
+        ],
+        "a": 2,
+        "ex": "Quantum advantage relies on interference, which only helps for specific structured problems."
+       },
+       {
+        "q": "A qubit prepared in an even superposition is measured 1,000 times, being re-prepared each time. What would you expect to see?",
+        "o": [
+         "A value of 0.5 every time",
+         "Roughly 500 zeros and 500 ones",
+         "Always 0, because measurement resets the qubit",
+         "Both 0 and 1 printed together on every run"
+        ],
+        "a": 1,
+        "ex": "Each measurement gives a single 0 or 1, with probabilities set by the amplitudes, so an even superposition gives about half of each."
+       },
+       {
+        "q": "What is the main role of interference in a quantum algorithm?",
+        "o": [
+         "It cools the qubits to near absolute zero",
+         "It lets entangled qubits send messages faster than light",
+         "It copies qubits so errors can be corrected by majority vote",
+         "It makes paths to wrong answers cancel and paths to the right answer reinforce"
+        ],
+        "a": 3,
+        "ex": "Interference is the mechanism that boosts the probability of measuring the correct answer."
+       },
+       {
+        "q": "Why does Shor's algorithm matter for organisations such as banks and mobile money providers?",
+        "o": [
+         "A large error-corrected quantum computer running it could break RSA and elliptic-curve cryptography",
+         "It speeds up fraud detection models",
+         "It makes AES encryption twice as strong",
+         "It is already being used by criminals on today's quantum computers"
+        ],
+        "a": 0,
+        "ex": "Shor's algorithm factors large numbers efficiently, breaking the public-key schemes that secure many connections, though no machine big enough exists yet."
+       },
+       {
+        "q": "Grover's algorithm searches an unstructured list of about one million items. Roughly how many quantum steps does it need?",
+        "o": [
+         "About 20",
+         "About 1,000",
+         "About 500,000",
+         "About one million"
+        ],
+        "a": 1,
+        "ex": "Grover's algorithm gives a quadratic speed-up, needing about the square root of N steps, and the square root of a million is a thousand."
+       },
+       {
+        "q": "In a hybrid variational algorithm, what does the classical computer do?",
+        "o": [
+         "It stores the qubits between runs",
+         "It replaces the quantum computer once the answer is found",
+         "It adjusts the circuit's settings to improve a measured cost, much like training a model",
+         "It encrypts the results before measurement"
+        ],
+        "a": 2,
+        "ex": "Variational methods loop between a parameterised quantum circuit and a classical optimiser that tunes its parameters."
+       },
+       {
+        "q": "An illustrative quantum processor has a 1-in-1,000 error rate per operation. Why can't it run Shor's algorithm on real encryption keys?",
+        "o": [
+         "Errors compound over the billions of operations needed, so error correction is required",
+         "Shor's algorithm only works on classical computers",
+         "The error rate is too low for the algorithm to start",
+         "Shor's algorithm needs only ten operations"
+        ],
+        "a": 0,
+        "ex": "Even small per-operation errors make long calculations fail, which is why fault-tolerant, error-corrected machines are needed."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "m3",
+   "title": "Module 3 · Quantum and AI Applications, and Data Security",
+   "items": [
+    {
+     "id": "c9-L8",
+     "type": "video",
+     "title": "Quantum and AI in Practice: Optimisation, Chemistry, Finance and Climate",
+     "dur": 6,
+     "objectives": [
+      "Identify which kinds of real problems are plausible targets for quantum methods",
+      "Explain why chemistry and materials simulation is the most natural application",
+      "Assess quantum machine learning claims with appropriate scepticism"
+     ],
+     "chips": [
+      "Could a quantum computer help the port of Durban move containers faster?",
+      "How could quantum chemistry help farmers in Ghana?",
+      "Is quantum machine learning better than normal machine learning?"
+     ],
+     "chapters": [
+      {
+       "title": "Matching problems to methods",
+       "slide": {
+        "kind": "cards",
+        "heading": "Where quantum might fit",
+        "cards": [
+         {
+          "label": "Simulation",
+          "text": "Molecules, materials and chemical reactions"
+         },
+         {
+          "label": "Optimisation",
+          "text": "Scheduling, routing and grid balancing"
+         },
+         {
+          "label": "Finance",
+          "text": "Risk estimates and portfolio choices"
+         },
+         {
+          "label": "Machine learning",
+          "text": "Hybrid models, still largely research"
+         }
+        ]
+       },
+       "narration": [
+        "In this lesson we move from theory to practice. Which real problems, in African industries and beyond, might quantum computing and AI tackle together?",
+        "The useful question is never whether quantum is good, but whether a specific problem has the structure that quantum methods can exploit, and whether classical methods already solve it well enough.",
+        "I will go through four families of applications, from the most promising to the most speculative, and give an honest assessment of each.",
+        "All the figures I use are round illustrative numbers, chosen to make the ideas clear, not measured results."
+       ]
+      },
+      {
+       "title": "Optimisation: ports, logistics and energy grids",
+       "slide": {
+        "kind": "bullets",
+        "heading": "Optimisation problems",
+        "points": [
+         "Port berth and crane scheduling at busy harbours",
+         "Delivery routes for distributors and couriers",
+         "Balancing supply and demand on electricity grids",
+         "Strong classical solvers already exist for all three"
+        ]
+       },
+       "narration": [
+        "Many businesses face optimisation problems. Imagine a container port such as Durban or Lagos deciding which ship goes to which berth, and in which order cranes unload thousands of containers.",
+        "The number of possible schedules explodes as the problem grows, which is why people hope quantum methods, such as the approximate optimisation algorithm we met earlier, might find better solutions.",
+        "Energy grids are similar. As more solar and wind power is added across the continent, operators must balance supply and demand minute by minute, which is a hard optimisation problem.",
+        "The honest assessment is that classical solvers and AI-based heuristics are already very good at these tasks, and no quantum method has yet shown a clear practical advantage. Watch this space, but do not plan a port around it.",
+        "Interestingly, research into quantum optimisation has also produced quantum-inspired algorithms that run on classical computers, and some of these are already useful in their own right."
+       ]
+      },
+      {
+       "title": "Chemistry, drug discovery and materials",
+       "slide": {
+        "kind": "steps",
+        "heading": "Why simulation is the natural fit",
+        "steps": [
+         {
+          "title": "Molecules are quantum",
+          "sub": "Electrons follow quantum rules"
+         },
+         {
+          "title": "Classical struggles",
+          "sub": "Exact simulation grows exponentially hard"
+         },
+         {
+          "title": "Quantum mirrors nature",
+          "sub": "Qubits can represent electron behaviour"
+         },
+         {
+          "title": "AI uses results",
+          "sub": "Better data to train models for design"
+         }
+        ]
+       },
+       "narration": [
+        "The most natural application is simulating chemistry. Molecules are quantum systems, so a quantum computer can, in principle, represent them far more efficiently than a classical one.",
+        "This matters for drug discovery, for example understanding how a candidate medicine for malaria or tuberculosis binds to its target, and for materials, such as better batteries for storing solar power.",
+        "Agriculture could benefit too. Making nitrogen fertiliser is a very energy-hungry industrial process, and better catalysts, found through accurate simulation, could make fertiliser cheaper for farmers in places like Ghana.",
+        "Here AI and quantum fit together neatly. Quantum simulations could produce highly accurate chemical data, and AI models trained on that data could then search through millions of candidate molecules quickly.",
+        "Most experts expect that useful advantage here will need error-corrected machines, so this is a long-term prospect, but it is the one with the strongest scientific case.",
+        "Researchers in Africa are already active in computational chemistry for neglected diseases, so building quantum skills alongside that work is a natural next step."
+       ]
+      },
+      {
+       "title": "Finance and climate",
+       "slide": {
+        "kind": "compare",
+        "heading": "Finance and climate, honestly",
+        "columns": [
+         {
+          "title": "Finance",
+          "points": [
+           "Risk estimates via quantum sampling",
+           "Up to quadratic speed-up in theory",
+           "Fraud detection stays classical AI"
+          ]
+         },
+         {
+          "title": "Climate",
+          "points": [
+           "Weather and climate models remain classical",
+           "Quantum may help with materials for clean energy",
+           "AI already speeds up forecasting"
+          ]
+         }
+        ]
+       },
+       "narration": [
+        "In finance, banks run huge numbers of simulations to estimate risk. A quantum method called amplitude estimation could, in theory, give a quadratic speed-up for this kind of calculation.",
+        "But the day-to-day AI in finance, such as fraud detection for mobile money or credit scoring, is a pattern-recognition task that classical machine learning already handles well. Quantum computers are not expected to change that soon.",
+        "Climate modelling is similar. Weather and climate forecasts run on classical supercomputers, and AI is already making forecasts faster. The more likely quantum contribution is indirect, through better materials for solar cells, batteries and carbon capture.",
+        "So when you read that quantum computing will solve climate change, translate it into something more precise: it may one day help discover materials that help.",
+        "Similar caution applies to quantum sampling for insurance against drought or crop failure, where good data and sound classical models remain far more important today."
+       ]
+      },
+      {
+       "title": "Quantum machine learning: promise and reality",
+       "slide": {
+        "kind": "bullets",
+        "heading": "Quantum machine learning today",
+        "points": [
+         "Hybrid models with quantum circuits as layers",
+         "Interesting for data that is itself quantum",
+         "Loading big classical datasets is a bottleneck",
+         "No clear advantage yet on everyday AI tasks"
+        ],
+        "note": {
+         "tone": "warn",
+         "text": "Be sceptical of claims that quantum will make chatbots smarter."
+        }
+       },
+       "narration": [
+        "Finally, quantum machine learning, which tries to use quantum circuits as parts of learning models. In practice this usually means hybrid models where a small quantum circuit acts as one layer, trained by a classical optimiser.",
+        "The most promising cases involve data that is already quantum, for example measurements from quantum sensors or chemistry experiments, where a quantum model may capture structure naturally.",
+        "For ordinary data such as images, text or transaction records, the picture is much weaker. Loading the data is slow, training can stall, and careful studies often find classical models do just as well.",
+        "So treat quantum machine learning as an active research field worth following, not as a ready technology for your business today.",
+        "A good rule is to ask whether the study compared its quantum model with a well-tuned classical model on the same data. If not, the claimed advantage tells you very little.",
+        "Researchers are also exploring the reverse direction, using classical AI to learn about quantum systems from measurement data, which has already produced useful results in physics laboratories."
+       ]
+      },
+      {
+       "title": "Recap",
+       "slide": {
+        "kind": "bullets",
+        "heading": "Key points",
+        "points": [
+         "Chemistry and materials simulation is the strongest long-term case",
+         "Optimisation and finance are promising but unproven at scale",
+         "Most practical AI today, including climate and fraud work, stays classical"
+        ]
+       },
+       "narration": [
+        "To recap, the strongest long-term case for quantum computing is simulating chemistry and materials, with AI using the results.",
+        "Optimisation, finance and quantum machine learning are promising research areas, but none has a clear practical advantage yet.",
+        "In the next reading, we turn to the area where action is needed now: protecting data against future quantum attacks."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c9-L9",
+     "type": "reading",
+     "title": "Post-Quantum Cryptography: Protecting Africa's Data Today",
+     "dur": 9,
+     "objectives": [
+      "Distinguish which kinds of encryption quantum computers threaten",
+      "Explain the harvest now, decrypt later risk",
+      "Name the first post-quantum standards and what they do",
+      "Outline the steps of a post-quantum migration plan"
+     ],
+     "chips": [
+      "Is my mobile money account at risk from quantum computers today?",
+      "What is the difference between post-quantum cryptography and quantum key distribution?",
+      "What does crypto-agility mean?"
+     ],
+     "body": "Every time someone in Nairobi sends money by phone, a hospital in Accra stores a patient record, or a ministry in Kigali signs a digital document, cryptography protects the data. Much of that protection relies on mathematical problems that a large quantum computer could solve. This reading explains what is at risk, what is not, and how organisations across Africa can begin the move to **post-quantum cryptography** now, years before a capable quantum computer exists.\n\n## How today's encryption protects us\n\nTwo families of cryptography work together in almost every secure connection:\n\n| Type | What it does | Examples | Quantum risk |\n|---|---|---|---|\n| Public-key | Lets strangers agree a secret key and verify signatures | RSA, elliptic-curve cryptography, Diffie-Hellman | **Broken** by Shor's algorithm on a large quantum computer |\n| Symmetric | Encrypts the actual data quickly with a shared key | AES | **Weakened** by Grover's algorithm; longer keys are enough |\n\nWhen your banking app connects to the bank's server, public-key cryptography is used to agree a session key and to check that the server is genuine. That session key then encrypts your data with a symmetric cipher such as AES.\n\nShor's algorithm would allow an attacker with a large, error-corrected quantum computer to recover private keys from public ones, impersonating servers, forging signatures and decrypting recorded traffic. Grover's algorithm only halves the effective strength of symmetric keys, so AES with 256-bit keys is still considered safe.\n\n## Harvest now, decrypt later\n\nIf no such quantum computer exists, why act now? The answer is a strategy called **harvest now, decrypt later**. An adversary can record encrypted traffic today and store it cheaply, then decrypt it once a capable quantum computer becomes available.\n\nFor data that only matters for a few days, such as a one-time payment code, this is not a concern. For data that must stay confidential for decades, such as health records, land registries, national identity data, trade secrets or diplomatic communications, it is a real risk today.\n\nA simple rule of thumb that security planners use:\n\n> If **how long the data must stay secret** plus **how long it will take you to migrate** is longer than **how long until a capable quantum computer may exist**, you are already late.\n\nNobody knows the third number with confidence, which is exactly why long-lived data deserves early attention.\n\n## The new standards\n\nPost-quantum cryptography means new public-key algorithms, running on ordinary computers, that are believed to resist both classical and quantum attacks. They are based on different mathematical problems, such as those involving lattices or hash functions.\n\nAfter a multi-year international competition, the United States National Institute of Standards and Technology published its first post-quantum standards in August 2024:\n\n- **ML-KEM**, for agreeing encryption keys, based on lattice problems.\n- **ML-DSA**, for digital signatures, also lattice-based.\n- **SLH-DSA**, for digital signatures, based on hash functions, as a conservative backup.\n\nFurther algorithms are being standardised as backups. These standards are being adopted globally, and major web browsers, operating systems and cloud providers have already begun deploying them, often in **hybrid** mode, which combines a classical and a post-quantum algorithm so that the connection stays secure as long as either one holds.\n\nYou may also hear about **quantum key distribution**, which uses quantum physics itself to share keys. It has niche uses but needs special hardware and dedicated links, so most organisations will rely on post-quantum cryptography, which runs on existing networks and devices.\n\n## Case box: an illustrative mobile money provider\n\nConsider an invented mobile money provider operating in Kenya and neighbouring countries. All figures are illustrative.\n\n- It handles millions of transactions a day, protected by secure connections between phones, agents and servers.\n- Customer identity records and transaction histories must be retained for many years for regulatory reasons.\n- It relies on dozens of vendors: handset software, payment switches, hardware security modules and cloud services.\n\nA sensible migration plan might look like this:\n\n1. **Inventory.** List every system that uses public-key cryptography: apps, application programming interfaces, VPNs, certificates, signed firmware and partner links. Many organisations are surprised by how many there are.\n2. **Prioritise.** Rank systems by data lifetime and exposure. Long-retention identity and transaction archives, and links carrying them across borders, come first.\n3. **Build crypto-agility.** Change systems so that algorithms can be swapped through configuration rather than rewriting code, because standards will keep evolving.\n4. **Engage vendors.** Ask suppliers for their post-quantum roadmaps and make support a requirement in new contracts.\n5. **Pilot hybrid modes.** Test hybrid key agreement on internal links first, measuring the effect on speed and message size, which matters for low-bandwidth mobile networks.\n6. **Govern and report.** Assign an owner, track progress, and brief the board and regulator.\n\nFor a provider of this kind, migration would realistically take several years, which is why starting early matters more than predicting the exact arrival date of quantum computers.\n\n## Why this matters for Africa\n\nAfrica's digital economy has grown rapidly on mobile platforms, and many systems were built quickly on whatever cryptography was standard at the time. Some devices in the field, such as point-of-sale terminals, smart meters and feature phones, are hard to update. Regulators, central banks and telecom authorities can help by setting timelines, while universities can train the security specialists who will be needed. This is also a career opportunity: post-quantum migration is likely to be one of the most in-demand security skills of the coming decade.\n\n## Key takeaways\n\n- Shor's algorithm threatens public-key cryptography such as RSA and elliptic curves; AES-256 remains safe.\n- Harvest now, decrypt later makes long-lived data vulnerable today.\n- Post-quantum standards such as ML-KEM and ML-DSA run on ordinary computers and are already being deployed.\n- Migration starts with an inventory, prioritisation by data lifetime and crypto-agility.\n- Hybrid modes allow a safe, gradual transition.\n\n## Check your understanding\n\n1. Why is AES with 256-bit keys still considered safe against quantum computers, while RSA is not?\n*Answer:* Grover's algorithm only halves the effective strength of symmetric keys, leaving AES-256 strong, whereas Shor's algorithm breaks the mathematical problem behind RSA outright.\n2. Explain \"harvest now, decrypt later\" in one or two sentences.\n*Answer:* Attackers can store encrypted data today and decrypt it once a capable quantum computer exists, so data that must stay secret for years is already at risk.\n3. What is the first step in a post-quantum migration plan, and why?\n*Answer:* An inventory of where public-key cryptography is used, because you cannot prioritise or replace what you have not found.\n"
+    }
+   ]
+  },
+  {
+   "id": "m4",
+   "title": "Module 4 · Getting Started, Efficient AI and Careers",
+   "items": [
+    {
+     "id": "c9-L10",
+     "type": "video",
+     "title": "Getting Started: Tools, Skills and Careers in Quantum and AI",
+     "dur": 6,
+     "objectives": [
+      "Name the main open-source tools for learning quantum programming",
+      "Plan a realistic skills roadmap from where you are today",
+      "Identify career paths in AI and quantum that do not require a physics degree",
+      "Explain what responsible use and realistic expectations look like for the next decade"
+     ],
+     "chips": [
+      "Which should I learn first: Qiskit, Cirq or PennyLane?",
+      "Do I need a physics degree to work in quantum computing?",
+      "What jobs will exist in quantum and AI in Africa?"
+     ],
+     "chapters": [
+      {
+       "title": "You do not need a lab",
+       "slide": {
+        "kind": "bullets",
+        "heading": "How people learn quantum computing today",
+        "points": [
+         "Simulators run small quantum circuits on a laptop",
+         "Cloud services offer access to real quantum hardware",
+         "Free tutorials, textbooks and community forums",
+         "A modest laptop and internet connection are enough to start"
+        ]
+       },
+       "narration": [
+        "You might assume that working with quantum computers requires a laboratory full of cooling equipment. For learning, and even for a lot of research, it does not.",
+        "Small quantum circuits can be simulated on an ordinary laptop, and several companies offer cloud access to real quantum hardware, often with a free tier for learners.",
+        "That means a student in Kigali, Accra or Lusaka can write and run quantum programs with the same tools used in large research labs, as long as there is a reasonable internet connection.",
+        "In this lesson I will introduce the main tools, suggest a skills roadmap, and talk about careers and what to expect over the next decade.",
+        "Many universities and online platforms also run free courses and challenges, and some quantum companies host hackathons and community events that welcome participants from anywhere."
+       ]
+      },
+      {
+       "title": "The main open-source tools",
+       "slide": {
+        "kind": "cards",
+        "heading": "Open-source quantum toolkits",
+        "cards": [
+         {
+          "label": "Qiskit",
+          "text": "Python toolkit from IBM, large community and tutorials"
+         },
+         {
+          "label": "Cirq",
+          "text": "Python library from Google for building circuits"
+         },
+         {
+          "label": "PennyLane",
+          "text": "Python library from Xanadu, built for hybrid quantum machine learning"
+         }
+        ]
+       },
+       "narration": [
+        "Three open-source toolkits are especially popular, and all of them use Python, which is good news if you already know some programming.",
+        "Qiskit, developed by IBM, has a very large community, many tutorials, and a direct route to running circuits on cloud hardware.",
+        "Cirq, from Google, is a library for designing and simulating circuits, with a focus on the details of near-term devices.",
+        "PennyLane, from the company Xanadu, is built around hybrid quantum and classical models, and it connects naturally to machine-learning libraries, which makes it a good bridge for people coming from AI.",
+        "Honestly, the choice of first tool matters less than you think. The concepts transfer, and each tool changes regularly, so learn the ideas, and use the official documentation for the current details."
+       ]
+      },
+      {
+       "title": "A skills roadmap",
+       "slide": {
+        "kind": "steps",
+        "heading": "A realistic learning path",
+        "steps": [
+         {
+          "title": "Foundations",
+          "sub": "Python, probability and basic linear algebra"
+         },
+         {
+          "title": "Machine learning",
+          "sub": "Data, models, training and evaluation"
+         },
+         {
+          "title": "Quantum basics",
+          "sub": "Qubits, gates and simple circuits in a simulator"
+         },
+         {
+          "title": "Algorithms",
+          "sub": "Grover, variational methods, error basics"
+         },
+         {
+          "title": "Specialise",
+          "sub": "Chemistry, optimisation, security or hardware"
+         }
+        ]
+       },
+       "narration": [
+        "Here is a realistic path. Start with foundations: Python programming, probability, and the basics of linear algebra, meaning vectors and matrices. You do not need advanced physics to begin.",
+        "Next, learn core machine learning: how data is prepared, how models are trained and, most importantly, how they are evaluated honestly.",
+        "Then move to quantum basics. Build simple circuits in a simulator, create superposition and entanglement, and see measurement results for yourself.",
+        "After that, explore algorithms such as Grover's and the variational methods, and learn why noise and error correction matter so much.",
+        "Finally, specialise in an area that connects to a real need, such as chemistry, optimisation, cyber security or hardware engineering.",
+        "Try to practise each stage with a small project, such as simulating a two-qubit entangled state or reproducing a published tutorial, and write up what you learnt in your own words."
+       ]
+      },
+      {
+       "title": "Careers beyond the physics lab",
+       "slide": {
+        "kind": "cards",
+        "heading": "Roles in quantum and AI",
+        "cards": [
+         {
+          "label": "Software and AI engineers",
+          "text": "Build hybrid workflows and tools"
+         },
+         {
+          "label": "Security specialists",
+          "text": "Plan migration to post-quantum cryptography"
+         },
+         {
+          "label": "Domain scientists",
+          "text": "Chemists and engineers applying the methods"
+         },
+         {
+          "label": "Policy and education",
+          "text": "Regulators, trainers and science communicators"
+         }
+        ]
+       },
+       "narration": [
+        "Careers in this space are much broader than quantum physics research. Software engineers, data scientists and machine-learning engineers are needed to build the hybrid workflows that connect quantum devices to classical systems.",
+        "Cyber security is the most immediate opportunity. Banks, telecom operators and governments across Africa will need specialists to plan and carry out the move to post-quantum cryptography over the coming years.",
+        "Chemists, materials scientists, logistics planners and financial analysts who understand what quantum methods can and cannot do will be valuable bridges between technology and real problems.",
+        "And there is room for policy makers, educators and communicators who can explain these technologies clearly and help institutions avoid expensive hype.",
+        "Many of these roles combine quantum awareness with an existing profession, so you may not need to switch careers at all, only to add a new and valuable layer of skills.",
+        "Research is also growing on the continent, through university groups, regional networks and partnerships with international labs, and these communities are a good place to find mentors."
+       ]
+      },
+      {
+       "title": "Responsible use and the next decade",
+       "slide": {
+        "kind": "bullets",
+        "heading": "What to expect, realistically",
+        "points": [
+         "Steady hardware progress, with error correction the key milestone",
+         "Post-quantum cryptography migration starts now",
+         "Classical AI keeps driving most practical gains",
+         "Fair access to skills and compute across Africa matters"
+        ],
+        "note": {
+         "tone": "info",
+         "text": "Timelines are uncertain; treat confident dates with caution."
+        }
+       },
+       "narration": [
+        "What should you expect over the next decade? Most likely, steady progress in hardware, with the key milestone being reliable error correction, and early useful results in chemistry and materials.",
+        "Expect post-quantum cryptography to become a standard part of security work well before large quantum computers arrive, and expect classical AI to keep delivering most of the practical gains.",
+        "Responsible use means being honest about uncertainty, not overselling quantum projects to investors or governments, and protecting data before it is at risk.",
+        "It also means making sure that skills and access are shared fairly, so that African universities and companies help shape these technologies rather than only buying them.",
+        "Be wary of anyone who gives a confident date for a fully useful quantum computer. A better approach is to track milestones, such as error rates and logical qubits, as they are reported."
+       ]
+      },
+      {
+       "title": "Recap",
+       "slide": {
+        "kind": "bullets",
+        "heading": "Key points",
+        "points": [
+         "Start with Python, maths basics and machine learning, then quantum circuits",
+         "Qiskit, Cirq and PennyLane are free tools that run on a laptop",
+         "Security, software and domain roles are open to non-physicists"
+        ]
+       },
+       "narration": [
+        "To recap, you can start learning quantum computing today with free tools such as Qiskit, Cirq and PennyLane on an ordinary laptop.",
+        "Build foundations in Python, probability, linear algebra and machine learning, then move to circuits and algorithms.",
+        "And remember that careers span software, security, science and policy, guided by honest, responsible expectations."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c9-L11",
+     "type": "reading",
+     "title": "Quantization vs Quantum: Making AI Models Efficient",
+     "dur": 9,
+     "objectives": [
+      "Distinguish quantization of AI models from quantum computing",
+      "Calculate the approximate memory saving from lower-precision weights",
+      "Compare post-training quantization with quantization-aware training",
+      "Explain why efficient models matter for AI access across Africa"
+     ],
+     "chips": [
+      "Does a quantized model need a quantum computer?",
+      "How much accuracy do you lose with 4-bit quantization?",
+      "Can I run a quantized model offline on a phone?"
+     ],
+     "body": "Two words that sound almost the same cause a surprising amount of confusion in conversations about AI: **quantum** and **quantization**. You may hear that a model has been \"quantized to four bits\" and assume it has something to do with quantum computers. It does not. This reading explains what quantization really is, why it is one of the most practical tools for making AI affordable, and why it matters especially for organisations across Africa.\n\n## Two different ideas\n\n| | Quantum computing | Quantization of AI models |\n|---|---|---|\n| What it is | A new kind of hardware based on quantum physics | A technique for storing model numbers with fewer bits |\n| Where it runs | Specialised quantum processors | Ordinary CPUs, graphics cards and phones |\n| Maturity | Experimental, research stage | Widely used in production today |\n| Main benefit | Possible speed-ups on specific problems | Smaller, faster, cheaper AI models |\n\nThe words share a Latin root meaning \"how much\", and both involve values taking discrete steps. But in practice they belong to different worlds. When someone says a chatbot runs a \"quantized model\", they mean it uses less precise numbers to save memory and energy, on completely ordinary hardware.\n\n## What quantization means\n\nA neural network is, at heart, a very large collection of numbers called weights or parameters. During training, these are usually stored as 32-bit or 16-bit floating-point numbers, which can represent values with fine precision.\n\nQuantization means representing those numbers with fewer bits, for example 8-bit or 4-bit integers. Instead of storing a weight as 0.73519..., the model stores the nearest value on a coarser scale. Think of measuring a length in whole millimetres instead of micrometres: you lose a little detail, but for most purposes the answer is just as useful.\n\nBecause a large model has billions of weights, shrinking each one has a dramatic overall effect on:\n\n- **Memory:** the model takes far less space, so it fits on cheaper hardware.\n- **Speed:** moving fewer bits through the chip means faster answers.\n- **Energy:** less data movement means lower power use and lower electricity bills.\n\n## Worked example: fitting a model on a smaller machine\n\nTake an illustrative language model with 7 billion parameters. The memory needed just to hold its weights is roughly the number of parameters multiplied by the bytes per parameter:\n\n| Precision | Bytes per weight | Approximate memory for weights |\n|---|---|---|\n| 32-bit floating point | 4 | 28 GB |\n| 16-bit floating point | 2 | 14 GB |\n| 8-bit integer | 1 | 7 GB |\n| 4-bit integer | 0.5 | 3.5 GB |\n\nRunning the model needs some extra memory beyond the weights, but the pattern is clear. At 16-bit precision, this model needs an expensive data-centre graphics card. At 4-bit precision, it can run on a good consumer graphics card or a well-equipped laptop. For a university lab in Lagos or a health start-up in Kampala, that difference can decide whether a project is affordable at all.\n\n## Accuracy trade-offs and methods\n\nReducing precision does introduce small errors. The good news is that well-designed quantization usually costs very little accuracy, especially at 8 bits. At 4 bits and below, losses become more noticeable and need care. The main approaches are:\n\n1. **Post-training quantization.** Take a finished model and convert its weights to lower precision, often using a small sample of data to calibrate the scales. Fast and cheap; the most common approach.\n2. **Quantization-aware training.** Simulate low precision during training or fine-tuning so the model learns to cope with it. More effort, but better accuracy at very low bit widths.\n3. **Mixed precision.** Keep sensitive parts of the model at higher precision and compress the rest more aggressively.\n\n> **Good practice:** always test a quantized model on your own task and data, including local languages and edge cases, before deploying it. A small average accuracy loss can hide larger losses for specific groups of users.\n\n## Why it matters for Africa\n\nQuantization is one of the most practical tools for bringing AI closer to people across the continent:\n\n- **Lower cost.** Smaller models need fewer and cheaper chips, reducing both capital costs and cloud bills.\n- **Offline and edge use.** Quantized models can run on phones, tablets or small local servers, for example an agricultural advice app that works in a rural area with patchy connectivity.\n- **Energy.** Lower power use matters where electricity is expensive or unreliable, or where systems run on solar power and batteries.\n- **Data sovereignty.** Running models locally means sensitive health, financial or government data need not leave the country.\n\nQuantization is not the only efficiency technique. Others include **distillation**, which trains a small model to imitate a large one, and **pruning**, which removes weights that contribute little. They are often combined.\n\n## How this connects to quantum computing\n\nThe connection to the rest of this course is a useful lesson in itself. When people ask how to make AI cheaper, faster and greener, quantum computing is sometimes offered as the answer. In reality, the techniques that are making AI more efficient today, quantization chief among them, run on classical hardware and are available now. Quantum computing may contribute to specific scientific problems in the longer term, but for the everyday cost of running AI, classical efficiency methods are where the gains are.\n\n## Key takeaways\n\n- Quantization reduces the numeric precision of a model's weights; it has nothing to do with quantum computers.\n- Moving from 16-bit to 4-bit weights cuts memory roughly fourfold, with modest accuracy loss when done well.\n- Post-training quantization is quick; quantization-aware training preserves accuracy at very low bit widths.\n- Always evaluate a quantized model on your own task, languages and users before deployment.\n- Efficient models make offline, low-cost and sovereign AI more achievable across Africa.\n\n## Check your understanding\n\n1. A colleague says a \"4-bit quantized model\" must run on a quantum computer. How would you correct them?\n*Answer:* Quantization just means storing the model's weights with fewer bits, here 4 bits each, so the model runs on ordinary hardware; it is unrelated to quantum computing.\n2. Roughly how much memory would the weights of an illustrative 7-billion-parameter model need at 8-bit precision?\n*Answer:* About 7 GB, since each weight takes one byte.\n3. Why should a quantized model be tested on local languages and edge cases before use?\n*Answer:* Because a small average loss in accuracy can hide larger losses for particular groups, languages or situations that matter to real users.\n"
+    },
+    {
+     "id": "c9-L12",
+     "type": "quiz",
+     "title": "Quiz 2: Applications, Security, Efficiency and Careers",
+     "dur": 12,
+     "quiz": {
+      "time": 12,
+      "weight": 15,
+      "questions": [
+       {
+        "q": "Which application area do most experts see as the strongest long-term case for quantum computing?",
+        "o": [
+         "Streaming video more efficiently",
+         "Simulating molecules and materials for chemistry and drug discovery",
+         "Running chat assistants faster",
+         "Replacing spreadsheets in small businesses"
+        ],
+        "a": 1,
+        "ex": "Molecules obey quantum rules, so quantum computers can in principle model them far more efficiently than classical machines."
+       },
+       {
+        "q": "A port authority is offered a quantum service that promises to cut crane scheduling costs immediately. What is the best first response?",
+        "o": [
+         "Sign at once, since quantum is always faster",
+         "Reject it, since quantum computing is a hoax",
+         "Ask for evidence that it beats the best classical solver on a problem of realistic size",
+         "Wait until every container is tracked by a qubit"
+        ],
+        "a": 2,
+        "ex": "No quantum method has yet shown a clear practical advantage in optimisation, so claims should be tested against strong classical baselines."
+       },
+       {
+        "q": "Which type of encryption is expected to remain secure against quantum attacks if keys are long enough?",
+        "o": [
+         "RSA",
+         "Elliptic-curve cryptography",
+         "Diffie-Hellman key exchange",
+         "AES with 256-bit keys"
+        ],
+        "a": 3,
+        "ex": "Grover's algorithm only halves the effective strength of symmetric keys, so AES-256 remains strong."
+       },
+       {
+        "q": "Why should a hospital that keeps patient records for decades care about quantum computers now?",
+        "o": [
+         "Data recorded today could be harvested and decrypted later once a capable quantum computer exists",
+         "Quantum computers can already read hospital databases",
+         "Post-quantum cryptography requires buying a quantum computer",
+         "Quantum computers will delete old records"
+        ],
+        "a": 0,
+        "ex": "The harvest now, decrypt later risk makes long-lived sensitive data vulnerable before quantum computers arrive."
+       },
+       {
+        "q": "What is the recommended first step in a post-quantum migration plan?",
+        "o": [
+         "Buy quantum key distribution hardware for every branch",
+         "Make an inventory of every system that uses public-key cryptography",
+         "Switch off encryption until standards are final",
+         "Wait for a large quantum computer to be announced"
+        ],
+        "a": 1,
+        "ex": "You cannot prioritise or replace cryptography until you know where it is used."
+       },
+       {
+        "q": "A team quantizes a 7-billion-parameter model from 16-bit to 4-bit weights. What is the approximate effect on the memory needed for its weights?",
+        "o": [
+         "It doubles",
+         "It stays the same",
+         "It falls to about a quarter",
+         "It falls to about a hundredth"
+        ],
+        "a": 2,
+        "ex": "Going from 2 bytes to half a byte per weight cuts weight memory roughly fourfold, from about 14 GB to about 3.5 GB."
+       },
+       {
+        "q": "Which statement about quantization is correct?",
+        "o": [
+         "It requires a quantum processor",
+         "It reduces the numeric precision of model weights to save memory, time and energy",
+         "It always improves model accuracy",
+         "It only works on models trained with quantum data"
+        ],
+        "a": 1,
+        "ex": "Quantization stores weights with fewer bits on ordinary hardware and is unrelated to quantum computing."
+       },
+       {
+        "q": "A software developer with Python skills but no physics degree wants to start in quantum computing. Which plan is most realistic?",
+        "o": [
+         "Wait until a university builds a quantum laboratory nearby",
+         "Learn probability and linear algebra basics, then build circuits with an open-source toolkit such as Qiskit, Cirq or PennyLane on a simulator",
+         "Start by designing a new superconducting chip",
+         "Skip the basics and sell quantum consulting immediately"
+        ],
+        "a": 1,
+        "ex": "Free open-source toolkits run on laptops and cloud services, and a foundation in Python and maths is the practical entry point."
+       }
+      ]
+     }
+    },
+    {
+     "id": "c9-L13",
+     "type": "assignment",
+     "title": "Assignment: A Quantum and AI Readiness Brief for an African Organisation",
+     "dur": 120,
+     "assignment": {
+      "weight": 70,
+      "max": 100,
+      "brief": "Choose one real or realistic organisation in an African country, such as a mobile money provider, a bank, a port or logistics company, an agricultural cooperative, an electricity utility, a hospital or pharmaceutical firm, or a university. You may use your own employer, described without confidential details, or an invented organisation based on the course scenarios. Write a readiness brief for its leadership team of 1,500 to 2,000 words, excluding references and appendices, that gives honest, practical advice on AI and quantum computing.\n\nYour brief must include:\n1. Organisation and context (about 200 words): what the organisation does, what data it holds, and how it uses AI or computing today.\n2. Opportunity assessment (about 500 words): one problem where quantum methods might eventually help, such as optimisation, chemistry or risk estimation. Explain why the problem has suitable structure, what the best classical or AI approach is today, what would have to be demonstrated before investing, and a realistic timeframe. Clearly separate proven, demonstrated and hoped-for benefits.\n3. Post-quantum security assessment (about 500 words): which systems use public-key cryptography, which data must stay confidential for many years, the harvest now, decrypt later exposure, and a prioritised first-steps migration plan referencing the published post-quantum standards.\n4. Efficient AI now (about 250 words): one way the organisation could use smaller or quantized AI models to cut cost, work offline or keep data in-country, with the trade-offs and how it would be tested.\n5. Skills and responsible-use roadmap (about 300 words): the skills the organisation should build over the next three to five years, the tools staff could learn with, and principles for honest communication about quantum and AI projects.\n\nUse round illustrative figures and label them as illustrative; do not present invented statistics as fact. Cite any real sources you use. Submit one PDF or Word document. You may use AI assistants to help draft, but you must state where you used them, and you remain responsible for the accuracy of everything you submit.",
+      "rubric": [
+       {
+        "criterion": "Opportunity assessment and technical accuracy",
+        "max": 30,
+        "desc": "Chooses a problem with a genuine quantum or hybrid angle, explains it accurately in plain language, compares fairly with today's best classical and AI methods, and clearly separates proven, demonstrated and hoped-for benefits."
+       },
+       {
+        "criterion": "Post-quantum security plan",
+        "max": 25,
+        "desc": "Correctly identifies which cryptography is at risk and which is not, explains harvest now, decrypt later for this organisation's data, and gives a prioritised, realistic migration plan referencing the published standards."
+       },
+       {
+        "criterion": "Efficient AI recommendation",
+        "max": 15,
+        "desc": "Proposes a concrete use of smaller or quantized models, distinguishes quantization from quantum computing, and explains trade-offs and a sensible testing approach on local data and users."
+       },
+       {
+        "criterion": "Skills and responsible-use roadmap",
+        "max": 15,
+        "desc": "Sets out a realistic, staged skills plan with named open-source tools, and principles that avoid hype and consider fair access and data protection."
+       },
+       {
+        "criterion": "Communication and transparency",
+        "max": 15,
+        "desc": "Clear, well organised and readable by non-specialist leaders, within the word limit, with illustrative figures labelled, sources cited and AI use declared."
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+# Ethans × Hibilter webinar environment: same stack, own project/DB/media, Ethans brand.
+#   cd /opt/ethans-learning/deploy && docker compose -p ethans-learning -f docker-compose.yml -f docker-compose.ethans.yml up -d --build
+services:
+  web:
+    build: { context: ../frontend, args: { VITE_BRAND: ethans } }
+    ports: !override [ "127.0.0.1:8155:80" ]
+  render:
+    cpus: "1"

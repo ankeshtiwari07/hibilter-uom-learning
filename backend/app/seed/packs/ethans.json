@@ -1,0 +1,15 @@
+{
+  "_note": "Ethans × Hibilter webinar environment (SEED_PACK=ethans). Same synthetic platform data as the concept demo, plus the AI and Quantum Computing short course. Ethans' own course list, fees and fields are pending (tracker CRS-01..12).",
+  "FACULTIES": [
+    {"id": "cill", "name": "Professional & Short Courses", "short": "Short Courses"}
+  ],
+  "COURSES": [
+    {"id": "c9", "code": "HB-QC150", "title": "AI and Quantum Computing", "fac": "cill", "prog": "p-cpd", "lec": "l1", "vf": "elena",
+     "credits": 0, "weeks": 4, "format": "Online, self-paced", "cv": 2, "sem": "Rolling",
+     "desc": "An accessible introduction to quantum computing and how it meets artificial intelligence: qubits, quantum algorithms, real applications, security and careers.",
+     "outcomes": ["Explain qubits, superposition and entanglement in plain language", "Describe where quantum computing could help AI, and its limits today", "Plan first steps with open-source quantum tools"]}
+  ],
+  "ENROL_ADD": {"s1": ["c9"], "s2": ["c9"], "s3": ["c9"], "s4": ["c9"], "s5": ["c9"]},
+  "COURSE_SIZE": {"c9": 120}, "COURSE_COMPLETION": {"c9": 35}, "COURSE_AVG": {"c9": 70},
+  "SAGAR_PROGRESS": {"c9": 20}
+}

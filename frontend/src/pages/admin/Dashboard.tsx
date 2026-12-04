@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
+import { BRAND } from '../../lib/brand'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Icon } from '../../components/Icon'
@@ -76,7 +77,7 @@ export default function AdminDashboard() {
             <td style={{ minWidth: 140 }}><div className="row" style={{ flexWrap: 'nowrap' }}><Bar v={c.completion || 0} kind={(c.completion ?? 100) < 50 ? 'warn' : ''} /><span className="num small">{n0(c.completion, '%')}</span></div></td>
             <td className="n">{n1(c.mark, '%')}</td><td className="n adm-hide-sm">{n0(c.active, '%')}</td><td className="n adm-hide-sm">{c.overdue || '—'}</td></tr>)}</tbody></table></div>
       </Card>
-      <Note>Definitions are shown on each figure (ⓘ). Generated {fmtDate(d.generated_at, true)}. Synthetic data for demonstration — not official University of Mauritius figures.</Note>
+      <Note>Definitions are shown on each figure (ⓘ). Generated {fmtDate(d.generated_at, true)}. {BRAND.notOfficial}</Note>
     </div>}
   </>
 }

@@ -12,6 +12,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from ..core.audit import audit
+from ..core.config import get_settings
 from ..core.db import get_db
 from ..core.deps import require
 from ..models import (FAQ, Announcement, AnnouncementRead, Assessment, CalendarEvent, Course, Enrolment, Faculty, Message,
@@ -276,7 +277,7 @@ async def calendar_ics(db: AsyncSession = Depends(get_db), user: User = Depends(
     fmt = lambda iso_s: datetime.fromisoformat(iso_s).astimezone(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     stamp = now().strftime("%Y%m%dT%H%M%SZ")
     kind = {"cls": "Class", "due": "Deadline", "exam": "Examination", "uni": "University event", "vf": "Virtual lesson"}
-    lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Hibilter x UoM//UoM Learning//EN", "CALSCALE:GREGORIAN", "X-WR-CALNAME:UoM Learning timetable"]
+    lines = ["BEGIN:VCALENDAR", "VERSION:2.0", f"PRODID:-//Hibilter//{get_settings().app_name}//EN", "CALSCALE:GREGORIAN", f"X-WR-CALNAME:{get_settings().app_name} timetable"]
     for ev in evs:
         st = datetime.fromisoformat(ev["start"])
         en = datetime.fromisoformat(ev["end"]) if ev["end"] else st + timedelta(minutes=30)

@@ -12,6 +12,7 @@ from sqlalchemy import delete, select, text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from ..core.audit import audit
+from ..core.config import get_settings
 from ..core.db import get_db
 from ..core.deps import require
 from ..models import Faculty, Setting, User
@@ -174,7 +175,7 @@ async def export(rid: str, faculty: str | None = None, frm: str | None = Query(N
 
     def it():
         yield ["Report", t]; yield ["Generated", gen]; yield ["Period", f"{d_from} to {d_to}"]; yield ["Scope", scope]
-        yield ["Definition", df]; yield ["Note", "Synthetic demo data — not official University of Mauritius figures"]; yield []
+        yield ["Definition", df]; yield ["Note", f"Synthetic demo data — not official {get_settings().app_name} figures"]; yield []
         yield cols
         yield from rows
     fn = f"{safe_name(rid)}-report-{d_from}-to-{d_to}.csv"

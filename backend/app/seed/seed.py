@@ -20,6 +20,35 @@ from ..models import (FAQ, AcademicTerm, Announcement, Assessment, Avatar, Calen
                       SupportTicket, Thread, User)
 
 DATA = json.loads((Path(__file__).parent / "demo_data.json").read_text())
+
+
+def _apply_pack(data: dict, name: str | None) -> dict:
+    """SEED_PACK=<name> overlays packs/<name>.json: list items replace by id (or append), dicts merge, ENROL_ADD appends."""
+    if not name:
+        return data
+    pack = json.loads((Path(__file__).parent / "packs" / f"{name}.json").read_text())
+    for k, v in pack.items():
+        if k.startswith("_"):
+            continue
+        if k == "ENROL_ADD":
+            for sid, cids in v.items():
+                data["ENROL"].setdefault(sid, [])
+                data["ENROL"][sid] += [c for c in cids if c not in data["ENROL"][sid]]
+        elif isinstance(v, list) and isinstance(data.get(k), list):
+            idx = {x.get("id"): i for i, x in enumerate(data[k]) if isinstance(x, dict)}
+            for item in v:
+                if item.get("id") in idx:
+                    data[k][idx[item["id"]]].update(item)
+                else:
+                    data[k].append(item)
+        elif isinstance(v, dict) and isinstance(data.get(k), dict):
+            data[k].update(v)
+        else:
+            data[k] = v
+    return data
+
+
+DATA = _apply_pack(DATA, os.environ.get("SEED_PACK"))
 ANCHOR = date(2026, 10, 12)
 SHIFT = timedelta(days=(date.today() - ANCHOR).days)
 PNG_SCALE = 1672 / 1280  # demo calibration was measured on 1280px copies of the same portraits

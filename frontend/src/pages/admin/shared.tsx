@@ -41,7 +41,7 @@ export function InlineErr({ msg }: { msg?: string | null }) {
   return msg ? <span className="err" role="alert"><Icon n="alert" />{msg}</span> : null
 }
 
-export function DemoTag({ children = 'Synthetic data — not UoM statistics' }: { children?: ReactNode }) { return <span className="demo-tag">{children}</span> }
+export function DemoTag({ children = BRAND.demoTag }: { children?: ReactNode }) { return <span className="demo-tag">{children}</span> }
 
 export function Tip({ text }: { text: string }) {
   return <i className="info" tabIndex={0} data-tip={text} aria-label={text}>i</i>
@@ -61,7 +61,7 @@ export function ScopeBar({ meta, value, onChange, children, prefix }: { meta?: M
     <Sel id={`${prefix}-sem`} label="Semester" value={value.term} onChange={v => onChange({ ...value, term: v })}
       options={[['all', 'All semesters'], ...(meta?.course_terms || []).map(t => [t, t] as [string, string])]} />
     {children}
-    <span className="sp" /><DemoTag>Illustrative figures — not UoM statistics</DemoTag>
+    <span className="sp" /><DemoTag>{BRAND.key === 'uom' ? 'Illustrative figures — not UoM statistics' : 'Illustrative figures'}</DemoTag>
   </div></div>
 }
 

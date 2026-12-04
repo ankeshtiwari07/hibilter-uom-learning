@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { BRAND } from '../../lib/brand'
 import { useState } from 'react'
 import { Icon } from '../../components/Icon'
 import { Card, Empty, ErrorBox, Field, Loading, Modal, PageHead, useToast } from '../../components/ui'
@@ -61,13 +62,13 @@ export default function Reports() {
         </div><InlineErr msg={bad} /></div>
         <div className="card">
           {bad ? <Empty icon="alert" title="Fix the date range">{bad}</Empty> : prev.isLoading ? <Loading label="Generating report…" /> : prev.error ? <ErrorBox error={prev.error} retry={() => prev.refetch()} /> : prev.data && <>
-            <div className="row sb" style={{ borderBottom: '2px solid var(--navy)', paddingBottom: 10, marginBottom: 12 }}><div><div className="eyebrow">University of Mauritius · UoM Learning</div><h2>{prev.data.title}</h2></div></div>
+            <div className="row sb" style={{ borderBottom: '2px solid var(--navy)', paddingBottom: 10, marginBottom: 12 }}><div><div className="eyebrow">{BRAND.title}</div><h2>{prev.data.title}</h2></div></div>
             <dl className="kv"><dt>Generated</dt><dd>{new Date(prev.data.generated_at).toLocaleString('en-GB')}</dd><dt>Reporting period</dt><dd>{prev.data.period.from} to {prev.data.period.to}</dd><dt>Scope</dt><dd>{prev.data.scope}</dd><dt>Definition</dt><dd className="small">{prev.data.definition}</dd></dl>
             {prev.data.rows.length ? <div className="tbl-wrap" style={{ marginTop: 12, maxHeight: 520, overflowY: 'auto' }}><table className="t"><thead><tr>{prev.data.columns.map(h => <th key={h}>{h}</th>)}</tr></thead>
               <tbody>{prev.data.rows.slice(0, 200).map((r, i) => <tr key={i}>{r.map((v, j) => <td key={j} className={typeof v === 'number' ? 'n' : 'small'}>{v ?? '—'}</td>)}</tr>)}</tbody></table></div>
               : <Empty icon="csv" title="No rows for this period and scope">Try a wider date range or another faculty.</Empty>}
             {prev.data.rows.length > 200 && <p className="xs muted">Showing the first 200 of {prev.data.rows.length} rows. The CSV export contains all rows.</p>}
-            <p className="xs muted" style={{ marginTop: 8 }}>Synthetic data for demonstration. Not official University of Mauritius figures. Exports include the period, generation time and definitions.</p>
+            <p className="xs muted" style={{ marginTop: 8 }}>{BRAND.notOfficial} Exports include the period, generation time and definitions.</p>
           </>}
         </div>
       </div>

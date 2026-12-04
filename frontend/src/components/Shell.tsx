@@ -1,4 +1,5 @@
 import { ReactNode, useEffect, useState } from 'react'
+import { BRAND } from '../lib/brand'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { HOME, Role, useAuth } from '../lib/auth'
 import { Icon } from './Icon'
@@ -38,7 +39,7 @@ export function Shell({ crumbs, children }: { crumbs: string[]; children: ReactN
     <a className="sr" href="#main">Skip to content</a>
     <div className="app">
       <aside className={`side ${open ? 'open' : ''}`} aria-label="Main navigation">
-        <div className="brand"><img className="uom" src="/brand/uom.png" alt="University of Mauritius" />
+        <div className="brand">{BRAND.partnerLogo ? <img className="uom" src={BRAND.partnerLogo} alt={BRAND.partner} /> : <span className="partner-word">{BRAND.partner}</span>}
           <div className="x"><span>×</span><img src="/brand/hibilter.png" alt="" /><b>Hibilter</b> AI Learning Platform</div></div>
         <nav className="nav">{NAV[me.role].map(([g, items]) => <div key={g} style={{ display: 'contents' }}>
           <div className="grp">{g}</div>

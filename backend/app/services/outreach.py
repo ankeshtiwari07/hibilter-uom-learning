@@ -96,7 +96,11 @@ def unsub_url(c: OC) -> str:
 
 def greeting(c: OC) -> str:
     n = (c.full_name or "").strip()
-    return f"Dear {n}," if n else "Dear Sir/Madam,"
+    if n:
+        return f"Dear {n},"
+    if "vice chancellor" in (c.designation or "").lower() and "deputy" not in (c.designation or "").lower():
+        return "Dear Vice Chancellor,"
+    return "Dear Sir/Madam,"
 
 
 def render(w: Webinar, c: OC) -> tuple[str, str, str]:

@@ -139,7 +139,7 @@ def message_for(w: Webinar, c: OC, status: str, to: str | None = None) -> EmailM
     u = unsub_url(c)
     return EmailMessage(kind="outreach" if not to else "test", to_email=to or c.email, subject=subj if not to else f"[PREVIEW] {subj}",
                         html=html, text=text, registration_id=c.id if not to else None, status=status,
-                        headers={"_from_name": s.outreach_from_name, "_reply_to": s.outreach_reply_to,
+                        headers={"_from_name": s.outreach_from_name, "_reply_to": s.outreach_reply_to, "_account": "outreach",
                                  "List-Unsubscribe": f"<{u}>", "List-Unsubscribe-Post": "List-Unsubscribe=One-Click"})
 
 
@@ -226,6 +226,8 @@ async def preview(batch: int, to: str) -> int:
 async def release() -> int:
     """Move approved outreach into the outbox, within the daily cap."""
     s = get_settings()
+    if not mail.outreach_ready():
+        return 0  # outreach must go from Sagar's own mailbox
     day0 = now().replace(hour=0, minute=0, second=0, microsecond=0)
     async with SessionLocal() as db:
         used = (await db.execute(select(func.count()).select_from(EmailMessage).where(
@@ -282,11 +284,11 @@ def _text(msg, limit=600) -> str:
     return ""
 
 
-def _scan_imap(last_uid: int) -> tuple[int, list[dict]]:
+def _scan_imap(last_uid: int, acct: str | None = None) -> tuple[int, list[dict]]:
     s = get_settings()
     M = imaplib.IMAP4_SSL(s.imap_host, s.imap_port, timeout=30)
     try:
-        M.login(s.smtp_user, s.smtp_password)
+        M.login(*mail.account(acct))
         M.select("INBOX", readonly=True)
         typ, data = M.uid("search", None, f"UID {last_uid + 1}:*")
         uids = [int(x) for x in (data[0] or b"").split() if int(x) > last_uid]
@@ -321,21 +323,32 @@ def _scan_imap(last_uid: int) -> tuple[int, list[dict]]:
 
 
 async def watch_inbox() -> dict:
+    """Bounces and replies: Sagar's mailbox (sender, Reply-To) and contact@ (earlier sends)."""
+    out = {}
+    accts = [(None, IMAP_KEY)] + ([("outreach", IMAP_KEY + "_outreach")] if mail.outreach_ready() else [])
+    for acct, key in accts:
+        out[acct or "main"] = await _watch(acct, key)
+    return {k: v for k, v in out.items() if v}
+
+
+async def _watch(acct: str | None, key: str) -> dict:
     s = get_settings()
     if not mail.configured():
         return {}
     async with SessionLocal() as db:
-        st = await db.get(Setting, IMAP_KEY)
+        st = await db.get(Setting, key)
         if st is None:  # first run: start from the current end of the inbox
-            M = imaplib.IMAP4_SSL(s.imap_host, s.imap_port, timeout=30)
-            M.login(s.smtp_user, s.smtp_password); M.select("INBOX", readonly=True)
-            typ, d = M.uid("search", None, "ALL"); M.logout()
-            ids = [int(x) for x in (d[0] or b"").split()]
-            db.add(Setting(key=IMAP_KEY, value={"uid": max(ids) if ids else 0}))
+            def _top():
+                M = imaplib.IMAP4_SSL(s.imap_host, s.imap_port, timeout=30)
+                M.login(*mail.account(acct)); M.select("INBOX", readonly=True)
+                typ, d = M.uid("search", None, "ALL"); M.logout()
+                ids = [int(x) for x in (d[0] or b"").split()]
+                return max(ids) if ids else 0
+            db.add(Setting(key=key, value={"uid": await asyncio.to_thread(_top)}))
             await db.commit()
             return {"init": True}
         last = int((st.value or {}).get("uid", 0))
-        new_last, events = await asyncio.to_thread(_scan_imap, last)
+        new_last, events = await asyncio.to_thread(_scan_imap, last, acct)
         if not events and new_last == last:
             return {}
         sent = (await db.execute(select(OC).where(OC.sent_at.is_not(None)))).scalars().all()

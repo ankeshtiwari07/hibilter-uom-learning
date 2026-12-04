@@ -27,6 +27,19 @@ def configured() -> bool:
     return bool(s.smtp_host and s.smtp_user and s.smtp_password)
 
 
+def account(name: str | None) -> tuple[str, str]:
+    """SMTP/IMAP login for a sending account: 'outreach' = Sagar's mailbox when configured, else the main one."""
+    s = get_settings()
+    if name == "outreach" and s.outreach_smtp_user and s.outreach_smtp_password:
+        return s.outreach_smtp_user, s.outreach_smtp_password
+    return s.smtp_user, s.smtp_password
+
+
+def outreach_ready() -> bool:
+    s = get_settings()
+    return bool(s.outreach_smtp_user and s.outreach_smtp_password)
+
+
 def sender() -> str:
     s = get_settings()
     return s.mail_from_email or s.smtp_user or ""
@@ -210,8 +223,9 @@ def smtp_send(to: str, subject: str, html: str, text: str, headers: dict | None 
     headers = dict(headers or {})
     from_name = headers.pop("_from_name", None) or s.mail_from_name  # per-message overrides (outreach)
     reply_to = headers.pop("_reply_to", None)
+    user, pw = account(headers.pop("_account", None))
     msg = Mime()
-    frm = sender()
+    frm = user if user != s.smtp_user else sender()
     msg["From"] = formataddr((from_name, frm))
     msg["To"] = to
     msg["Subject"] = subject
@@ -226,8 +240,8 @@ def smtp_send(to: str, subject: str, html: str, text: str, headers: dict | None 
     ctx = ssl.create_default_context()
     if s.smtp_starttls:
         with smtplib.SMTP(s.smtp_host, s.smtp_port, timeout=30) as c:
-            c.starttls(context=ctx); c.login(s.smtp_user, s.smtp_password); c.send_message(msg)
+            c.starttls(context=ctx); c.login(user, pw); c.send_message(msg)
     else:
         with smtplib.SMTP_SSL(s.smtp_host, s.smtp_port, timeout=30, context=ctx) as c:
-            c.login(s.smtp_user, s.smtp_password); c.send_message(msg)
+            c.login(user, pw); c.send_message(msg)
     return mid

@@ -7,6 +7,7 @@ from __future__ import annotations
 import asyncio
 import logging
 import smtplib
+import time
 from datetime import datetime, timedelta, timezone
 
 from sqlalchemy import func, select
@@ -14,12 +15,14 @@ from sqlalchemy import func, select
 from ..core.config import get_settings
 from ..core.db import SessionLocal
 from ..models import EmailCampaign, EmailMessage, Setting, Webinar
-from . import event_updates, mail, newsletter
+from . import event_updates, mail, newsletter, outreach
 
 log = logging.getLogger("uom.mailer")
 TICK = 10
 MAX_ATTEMPTS = 4
 SCHED_KEY = "newsletter_last_week"
+WATCH_EVERY = 300  # seconds between IMAP checks for outreach bounces/replies
+_last_watch = 0.0
 
 
 async def deliver() -> int:
@@ -37,8 +40,9 @@ async def deliver() -> int:
         for m in rows:
             m.attempts += 1
             try:
-                await asyncio.to_thread(mail.smtp_send, m.to_email, m.subject, m.html, m.text, m.headers)
+                mid = await asyncio.to_thread(mail.smtp_send, m.to_email, m.subject, m.html, m.text, m.headers)
                 m.status, m.sent_at, m.error = "sent", datetime.now(timezone.utc), None
+                await outreach.on_sent(db, m, mid)
                 sent += 1
             except smtplib.SMTPAuthenticationError as e:
                 m.attempts -= 1  # not this message's fault
@@ -48,10 +52,12 @@ async def deliver() -> int:
                 break
             except (smtplib.SMTPRecipientsRefused, smtplib.SMTPSenderRefused) as e:
                 m.status, m.error = "failed", str(e)[:500]
+                await outreach.on_failed(db, m)
             except Exception as e:
                 m.error = f"{type(e).__name__}: {e}"[:500]
                 if m.attempts >= MAX_ATTEMPTS:
                     m.status = "failed"
+                    await outreach.on_failed(db, m)
                 else:
                     m.next_attempt_at = now + timedelta(minutes=2 ** m.attempts)
         await db.commit()
@@ -133,6 +139,23 @@ async def main() -> None:
                 await event_updates.auto_send(db)
         except Exception:
             log.exception("automatic event update step failed")
+        try:
+            await outreach.release()
+        except Exception:
+            log.exception("outreach release step failed")
+        global _last_watch
+        if time.monotonic() - _last_watch > WATCH_EVERY:
+            _last_watch = time.monotonic()
+            try:
+                r = await outreach.watch_inbox()
+                if r:
+                    log.info("outreach inbox: %s", r)
+            except Exception:
+                log.exception("outreach inbox watch failed")
+        try:
+            await outreach.daily_report()
+        except Exception:
+            log.exception("outreach daily report failed")
         try:
             n = await deliver()
             if n:

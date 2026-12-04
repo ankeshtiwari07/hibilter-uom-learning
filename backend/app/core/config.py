@@ -46,6 +46,14 @@ class Settings(BaseSettings):
     newsletter_llm_model: str = "claude-sonnet-5-5"
     newsletter_weekday: int = 0  # Monday
     newsletter_hour_utc: int = 4  # 08:00 Mauritius / 09:30 India
+    # Agent outreach (universities + companies asked to circulate the webinar invitation)
+    outreach_from_name: str = "Sagar Yalgi"
+    outreach_reply_to: str = "sagar.yalgi@hibilter.com, contact@hibilter.com"  # contact@ copy lets the worker see replies
+    outreach_daily_cap: int = 150  # outreach emails per UTC day
+    outreach_report_hour_utc: int = 13  # daily report ~18:30 IST
+    outreach_report_to: str | None = None  # defaults to owner_notify_email
+    imap_host: str = "imap.hostinger.com"
+    imap_port: int = 993
 
 
 @lru_cache

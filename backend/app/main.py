@@ -73,5 +73,7 @@ for _m in pkgutil.iter_modules(_routers_pkg.__path__):
         _mod = importlib.import_module(f".routers.{_m.name}", __package__)
         if hasattr(_mod, "router"):
             app.include_router(_mod.router)
+        if hasattr(_mod, "public"):  # optional second, unauthenticated router
+            app.include_router(_mod.public)
     except Exception:  # a broken feature module must not take the whole API down
         log.exception("router %s failed to load", _m.name)

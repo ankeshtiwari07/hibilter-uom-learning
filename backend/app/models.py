@@ -502,3 +502,39 @@ class EmailMessage(TS, Base):
     next_attempt_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     error: Mapped[str | None] = mapped_column(Text)
     sent_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class OutreachContact(TS, Base):
+    """Decision-maker contacted in the agent outreach campaigns (university | corporate), kept as separate databases
+    by `campaign`. One row per person; email is unique so nobody gets the same invitation twice."""
+    __tablename__ = "outreach_contacts"
+    __table_args__ = (UniqueConstraint("email", name="uq_outreach_email"),)
+    id: Mapped[str] = mapped_column(String(32), primary_key=True, default=uid)
+    webinar_id: Mapped[str] = mapped_column(ForeignKey("webinars.id", ondelete="CASCADE"), index=True)
+    campaign: Mapped[str] = mapped_column(String(16), index=True)  # university | corporate
+    country: Mapped[str | None] = mapped_column(String(80), index=True)
+    org_name: Mapped[str] = mapped_column(String(200))
+    industry: Mapped[str | None] = mapped_column(String(120))
+    website: Mapped[str | None] = mapped_column(String(300))
+    full_name: Mapped[str] = mapped_column(String(200))
+    first_name: Mapped[str | None] = mapped_column(String(80))
+    designation: Mapped[str | None] = mapped_column(String(200))
+    email: Mapped[str] = mapped_column(String(200))
+    email_status: Mapped[str | None] = mapped_column(String(24))  # as given by the data source (verified ...)
+    linkedin: Mapped[str | None] = mapped_column(String(300))
+    source_url: Mapped[str | None] = mapped_column(String(300))
+    data_source: Mapped[str | None] = mapped_column(String(48))  # apollo | website | manual
+    agent: Mapped[str | None] = mapped_column(String(80))
+    batch: Mapped[int | None] = mapped_column(Integer, index=True)
+    status: Mapped[str] = mapped_column(String(16), default="new", index=True)
+    # new | held (awaiting approval) | queued | sent | bounced | replied | unsubscribed | failed
+    message_id: Mapped[str | None] = mapped_column(String(200))
+    queued_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    sent_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    bounced_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    replied_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    unsubscribed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    followup_needed: Mapped[bool] = mapped_column(Boolean, default=False)
+    followup_note: Mapped[str | None] = mapped_column(Text)
+    reply_snippet: Mapped[str | None] = mapped_column(Text)
+    notes: Mapped[str | None] = mapped_column(Text)

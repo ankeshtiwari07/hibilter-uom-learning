@@ -207,16 +207,19 @@ def queue(db: AsyncSession, kind: str, to: str, subject: str, html: str, text: s
 def smtp_send(to: str, subject: str, html: str, text: str, headers: dict | None = None) -> str:
     """Blocking SMTP send; returns the Message-ID. Raises on failure."""
     s = get_settings()
+    headers = dict(headers or {})
+    from_name = headers.pop("_from_name", None) or s.mail_from_name  # per-message overrides (outreach)
+    reply_to = headers.pop("_reply_to", None)
     msg = Mime()
     frm = sender()
-    msg["From"] = formataddr((s.mail_from_name, frm))
+    msg["From"] = formataddr((from_name, frm))
     msg["To"] = to
     msg["Subject"] = subject
-    msg["Reply-To"] = s.mail_reply_to or frm
+    msg["Reply-To"] = reply_to or s.mail_reply_to or frm
     msg["Date"] = datetime.now(timezone.utc).strftime("%a, %d %b %Y %H:%M:%S +0000")
     mid = make_msgid(domain=frm.split("@")[-1] if "@" in frm else None)
     msg["Message-ID"] = mid
-    for k, v in (headers or {}).items():
+    for k, v in headers.items():
         msg[k] = v
     msg.set_content(text)
     msg.add_alternative(html, subtype="html")

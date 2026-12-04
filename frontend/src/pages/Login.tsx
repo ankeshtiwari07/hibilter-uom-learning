@@ -51,7 +51,7 @@ export default function Login() {
           {([['student', 'cap', 'Student'], ['lecturer', 'book', 'Lecturer'], ['admin', 'bldg', 'Administrator']] as const).map(([k, ic, l]) =>
             <button key={k} type="button" role="radio" aria-checked={role === k} className={role === k && email ? 'on' : ''} onClick={() => pick(k)}><Icon n={ic} size={20} />{l}</button>)}
         </div>}
-        <div className="field"><label htmlFor="lg-email">University email</label>
+        <div className="field"><label htmlFor="lg-email">{BRAND.key === 'uom' ? 'University email' : 'Email'}</label>
           <input className={`inp ${err.email ? 'bad' : ''}`} id="lg-email" type="email" autoComplete="username" value={email} onChange={e => setEmail(e.target.value)} />
           {err.email && <span className="err"><Icon n="alert" />{err.email}</span>}</div>
         <div className="field"><label htmlFor="lg-pw">Password</label>

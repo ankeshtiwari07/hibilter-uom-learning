@@ -53,6 +53,7 @@ class Settings(BaseSettings):
     outreach_smtp_user: str | None = None
     outreach_smtp_password: str | None = None
     outreach_daily_cap: int = 150  # outreach emails per UTC day
+    outreach_min_gap_s: int = 120  # at least this long between outreach emails (+ up to 60 s jitter) — Hostinger flags bursts as spam
     outreach_report_hour_utc: int = 13  # daily report ~18:30 IST
     outreach_report_to: str | None = None  # defaults to owner_notify_email
     imap_host: str = "imap.hostinger.com"

@@ -25,6 +25,7 @@ import email
 import imaplib
 import json
 import logging
+import random
 import re
 import sys
 from datetime import datetime, timedelta, timezone
@@ -43,6 +44,7 @@ WEBINAR_ID = "ai-quantum-2026"
 IMAP_KEY = "outreach_imap_last_uid"
 REPORT_KEY = "outreach_report_last_day"
 BANNER = "/media/webinar/ai-quantum-2026/banner-landscape.png"
+_next_gap = 0
 
 CC = {"nigeria": "ng", "kenya": "ke", "south africa": "za", "ghana": "gh", "uganda": "ug", "tanzania": "tz", "rwanda": "rw",
       "zambia": "zm", "zimbabwe": "zw", "botswana": "bw", "mauritius": "mu", "ethiopia": "et", "egypt": "eg", "morocco": "ma",
@@ -203,7 +205,7 @@ async def approve(batch: int) -> int:
         msgs = (await db.execute(select(EmailMessage).where(EmailMessage.kind == "outreach", EmailMessage.status == "held",
                                                              EmailMessage.registration_id.in_(ids)))).scalars().all()
         for m in msgs:
-            m.status = "pending"
+            m.status, m.attempts, m.error, m.next_attempt_at = "pending", 0, None, None
         for c in (await db.execute(select(OC).where(OC.id.in_(ids)))).scalars().all():
             c.status = "pending"
         await db.commit()
@@ -236,10 +238,21 @@ async def release() -> int:
         room = s.outreach_daily_cap - used
         if room <= 0:
             return 0
+        # pacing: one at a time, with a gap since the last attempt (bursts of near-identical mail get rejected as spam)
+        busy = (await db.execute(select(func.count()).select_from(EmailMessage).where(
+            EmailMessage.kind == "outreach", EmailMessage.status == "queued"))).scalar_one()
+        if busy:
+            return 0
+        last = (await db.execute(select(func.max(func.coalesce(EmailMessage.sent_at, EmailMessage.next_attempt_at))).where(
+            EmailMessage.kind == "outreach", EmailMessage.status.in_(("sent", "pending"))))).scalar()
+        global _next_gap
+        if last and (now() - last).total_seconds() < _next_gap:
+            return 0
+        _next_gap = s.outreach_min_gap_s + random.randint(0, 60)
         msgs = (await db.execute(select(EmailMessage).where(EmailMessage.kind == "outreach", EmailMessage.status == "pending")
-                                 .order_by(EmailMessage.id).limit(room))).scalars().all()
+                                 .order_by(EmailMessage.id).limit(1))).scalars().all()
         for m in msgs:
-            m.status = "queued"
+            m.status, m.next_attempt_at = "queued", None
         ids = [m.registration_id for m in msgs]
         if ids:
             for c in (await db.execute(select(OC).where(OC.id.in_(ids)))).scalars().all():

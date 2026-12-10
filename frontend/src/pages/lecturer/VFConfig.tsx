@@ -118,7 +118,7 @@ function Config({ lid, lessons, onPick }: { lid: string; lessons: any[]; onPick:
           <fieldset disabled={!c.can_edit_global} style={{ border: 0, padding: 0, margin: 0 }}>
             <div className="g g3">
               <Sel id="gl-thr" label="Default pass rule" value={glob.threshold} onChange={v => setGlob({ ...glob, threshold: v })} options={[['required', 'Required concepts'], ['all', 'Every concept']]} />
-              <Sel id="gl-eng" label="Evaluation engine" value={glob.engine} onChange={v => setGlob({ ...glob, engine: v })} options={[['auto', 'Auto (Claude, rubric fallback)'], ['claude', 'Claude only'], ['rubric', 'Rubric patterns only']]} />
+              <Sel id="gl-eng" label="Evaluation engine" value={glob.engine} onChange={v => setGlob({ ...glob, engine: v })} options={[['auto', 'Auto (AI, rubric fallback)'], ['claude', 'AI only'], ['rubric', 'Rubric patterns only']]} />
               <Sel id="gl-max" label="Default retry limit" value={String(glob.max_attempts)} onChange={v => setGlob({ ...glob, max_attempts: +v })} options={[['2', '2'], ['3', '3'], ['4', '4'], ['5', '5']]} />
             </div>
             <div className="row" style={{ marginTop: 10 }}>

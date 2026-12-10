@@ -9,7 +9,7 @@ import { errText } from './shared'
 export type Turn = { id: number; course_id: string; question: string; answer: string; citations: { id: string; source: string; page?: number | null }[]
   grounded: boolean; engine: string; rating: number | null; at: string }
 
-const ENGINE: Record<string, string> = { claude: 'Claude', extractive: 'extract from approved material', retrieval: 'nothing found', policy: 'assessment policy', prepared: 'prepared answer' }
+const ENGINE: Record<string, string> = { claude: 'Hibilter AI', cil: 'Hibilter AI', extractive: 'extract from approved material', retrieval: 'nothing found', policy: 'assessment policy', prepared: 'prepared answer' }
 
 export function AnswerBubble({ t, onRate, rating }: { t: Turn; onRate?: (r: number) => void; rating?: number | null }) {
   const r = rating !== undefined ? rating : t.rating

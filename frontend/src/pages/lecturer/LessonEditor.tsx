@@ -268,7 +268,7 @@ function Calibration({ lid, cp, saved, llm, dirty, onSaved }: { lid: string; cp:
       <button className="btn sm pri" disabled={!changed || save.isPending} onClick={() => save.mutate()}><Icon n="save" />Save samples</button>
     </div>
     <div className="row" style={{ marginTop: 10 }}>
-      <select className="inp" style={{ width: 'auto' }} value={engine} aria-label="Evaluator" onChange={e => setEngine(e.target.value)}><option value="rubric">Rubric (patterns)</option><option value="auto" disabled={!llm}>Auto (Claude, rubric fallback)</option><option value="claude" disabled={!llm}>Claude only</option></select>
+      <select className="inp" style={{ width: 'auto' }} value={engine} aria-label="Evaluator" onChange={e => setEngine(e.target.value)}><option value="rubric">Rubric (patterns)</option><option value="auto" disabled={!llm}>Auto (AI, rubric fallback)</option><option value="claude" disabled={!llm}>AI only</option></select>
       <button className="btn sm teal" disabled={!n || changed || run.isPending} onClick={() => run.mutate()}><Icon n="target" />{run.isPending ? 'Running…' : 'Run calibration'}</button>
     </div>
     {changed && <span className="hint">Save the samples before running calibration.</span>}

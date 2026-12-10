@@ -68,7 +68,7 @@ export default function Assistant() {
           : <Empty icon="file" title="No approved sources yet">The assistant will say it can’t find an answer until your lecturer approves material for this course.</Empty>}</Card>
         <Note icon="shield">Answers are AI-generated and may contain mistakes. Check them against the cited source. The assistant never submits work, answers graded assessment questions or affects grades. Rate answers to help the course team.</Note>
         <div className="card small"><b>How this works</b><p className="muted" style={{ marginTop: 4 }}>{cq.data!.live
-          ? 'Live: Claude answers using only the approved passages retrieved for your question, and cites them.'
+          ? 'Live: Hibilter AI answers using only the approved passages retrieved for your question, and cites them.'
           : 'Offline mode: the assistant quotes the best-matching passage from the approved material; anything not covered is reported as not found.'}</p>
           <p className="xs muted" style={{ marginTop: 6 }}>Your questions are stored with your account so you can see your history. The assistant doesn’t use past conversations as memory.</p></div>
       </div>

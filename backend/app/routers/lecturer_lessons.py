@@ -310,7 +310,7 @@ class CalibrateIn(BaseModel):
 async def calibrate(lid: str, body: CalibrateIn, db: AsyncSession = Depends(get_db), user: User = Depends(LECT)):
     lesson, _ = await owned_lesson(db, user, lid)
     if body.engine == "claude" and not llm.available():
-        raise HTTPException(422, "The Claude evaluator isn't configured on this server. Use the rubric engine.")
+        raise HTTPException(422, "The AI evaluator isn't configured on this server. Use the rubric engine.")
     content = _editable(lesson, await get_draft(db, lid))
     res = await run_calibration(content, (lesson.content or {}).get("calibration", {}), default_policy(lesson.policy)["threshold"], body.engine, body.cp_id)
     return {"engine": body.engine, "min_samples": CALIB_MIN_SAMPLES, "min_agreement": CALIB_MIN_AGREEMENT, "checkpoints": res}

@@ -217,7 +217,7 @@ export default function Classroom() {
     <button className="btn sm" onClick={() => { if (s) { playId.current++; Voice.cancel(); act('save_exit').then(() => { toast('Progress saved. You can resume from your last completed checkpoint.'); nav('/s-course') }) } else nav('/s-course') }}><Icon n="save" />Save & exit</button>
   </div>
 
-  const engineLbl = (e?: string) => e === 'claude' ? <AiTag label="Claude · live" /> : <span className="b out">Rubric matcher · offline</span>
+  const engineLbl = (e?: string) => e === 'claude' ? <AiTag label="Hibilter AI · live" /> : <span className="b out">Rubric matcher · offline</span>
   let ia: React.ReactNode
   if (st === 'IDLE') {
     const sv = saved.data

@@ -48,7 +48,7 @@ class Settings(BaseSettings):
     newsletter_hour_utc: int = 4  # 08:00 Mauritius / 09:30 India
     # Agent outreach (universities + companies asked to circulate the webinar invitation)
     outreach_from_name: str = "Sagar Yalgi"
-    outreach_reply_to: str = "sagar.yalgi@hibilter.com"
+    outreach_reply_to: str | None = None  # set OUTREACH_REPLY_TO in deploy/.env
     # Outreach sends from Sagar's own mailbox (Hostinger). Unset → falls back to the main SMTP account.
     outreach_smtp_user: str | None = None
     outreach_smtp_password: str | None = None

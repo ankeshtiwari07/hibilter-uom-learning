@@ -12,7 +12,7 @@ function Guard({ roles, crumbs, demoOff, children }: { roles: Role[]; crumbs: st
   const { me, loading } = useAuth(); const loc = useLocation()
   if (loading) return <Loading label="Signing you in…" />
   if (!me) return <Navigate to="/login" state={{ from: loc.pathname + loc.search }} replace />
-  if (!roles.includes(me.role) || (demoOff && me.demo)) return <Navigate to={HOME[me.role]} replace />
+  if (!roles.includes(me.role) || (demoOff && me.demo && !me.narrated_open?.length)) return <Navigate to={HOME[me.role]} replace />
   return <Shell crumbs={crumbs}><Suspense fallback={<Loading />}>{children}</Suspense></Shell>
 }
 

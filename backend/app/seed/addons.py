@@ -46,11 +46,14 @@ async def apply(db, pack: dict) -> dict:
         if not row:
             db.add(Course(id=c["id"], code=c["code"], title=c["title"], faculty_id=c["fac"], programme_id=c.get("prog"),
                           lecturer_id=c.get("lec"), credits=c.get("credits", 3), description=c.get("desc", ""), cover=c.get("cv", 1),
-                          term=c.get("sem", "Semester 2 2026/27"), vf_enabled=bool(c.get("vf")), meta=meta))
+                          term=c.get("sem", "Semester 2 2026/27"), vf_enabled=bool(c.get("vf")), meta=meta,
+                          status=c.get("status", "published")))
             st["courses"] += 1
         else:  # refresh descriptive fields; keep anything else stored in meta (e.g. presenter)
             row.title, row.description, row.vf_enabled = c["title"], c.get("desc", ""), bool(c.get("vf"))
             row.meta = {**(row.meta or {}), **meta}
+            if c.get("status") == "draft":  # a held course stays hidden even after a restart
+                row.status = "draft"
     await db.flush()
     want: dict[str, set[str]] = {cid: set(ids) for cid, ids in pack.get("ENROL", {}).items()}
     for cid, emails in pack.get("ENROL_EMAILS", {}).items():

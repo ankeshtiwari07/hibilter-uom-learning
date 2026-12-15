@@ -97,7 +97,8 @@
     "Compare India's public health schemes and private health insurance products",
     "Document a hospital admission so that a patient's cashless or reimbursement claim is handled correctly",
     "Guide a patient through grievance routes and choose professional indemnity cover"
-   ]
+   ],
+   "status": "draft"
   },
   {
    "id": "c11",
@@ -119,10 +120,12 @@
     "ഇന്ത്യയിലെ പൊതു ആരോഗ്യ പദ്ധതികളെയും സ്വകാര്യ ആരോഗ്യ ഇൻഷുറൻസ് പോളിസികളെയും താരതമ്യം ചെയ്യുക",
     "രോഗിയുടെ ക്യാഷ്‌ലെസ് അല്ലെങ്കിൽ റീഇംബേഴ്സ്മെന്റ് ക്ലെയിം ശരിയായി നടക്കുന്ന വിധം ആശുപത്രി രേഖകൾ തയ്യാറാക്കുക",
     "പരാതി പരിഹാര മാർഗങ്ങളിൽ രോഗിയെ നയിക്കുകയും പ്രൊഫഷണൽ ഇൻഡെംനിറ്റി കവർ തിരഞ്ഞെടുക്കുകയും ചെയ്യുക"
-   ]
+   ],
+   "status": "draft"
   }
  ],
- "ENROL": {
+ "_hold": "Courses stay draft with no enrolments until the owner signs off the pilot; to release: set status published + restore ENROL/ENROL_EMAILS.",
+ "ENROL_RELEASE": {
   "c10": [
    "s1",
    "s2",
@@ -142,7 +145,7 @@
    "s29"
   ]
  },
- "ENROL_EMAILS": {
+ "ENROL_EMAILS_RELEASE": {
   "c10": [
    "demo.student@uom-trial.example"
   ],

@@ -101,6 +101,16 @@ def studio_only() -> bool:
     return os.environ.get("STUDIO_ONLY") == "1"
 
 
+def narrated_open() -> set[str]:
+    """Courses that open with the narrated-slides lecturer even in demo mode (NARRATED_OPEN=c10,c11)."""
+    return {x.strip() for x in os.environ.get("NARRATED_OPEN", "").split(",") if x.strip()}
+
+
+def gated(course_id: str | None) -> bool:
+    """True when demo mode hides this course's narrated lectures and interactive lessons."""
+    return studio_only() and course_id not in narrated_open()
+
+
 def demo_courses() -> set[str] | None:
     """In demo mode, the courses students can see: those with at least one published studio video. None = no restriction."""
     if not studio_only():
@@ -108,9 +118,9 @@ def demo_courses() -> set[str] | None:
     from ..core.config import get_settings
     root = Path(get_settings().media_dir) / "studio" / "out"
     try:
-        return {c.name for c in root.iterdir() if c.is_dir() and any(production_manifest(c.name, i.name) for i in c.iterdir() if i.is_dir())}
+        return {c.name for c in root.iterdir() if c.is_dir() and any(production_manifest(c.name, i.name) for i in c.iterdir() if i.is_dir())} | narrated_open()
     except OSError:
-        return set()
+        return narrated_open()
 
 
 def production_manifest(course_id: str, item_id: str) -> dict | None:
@@ -168,8 +178,8 @@ async def item_states(db: AsyncSession, user: User, course_ids: list[str]) -> di
                     lid = it.get("lesson_id") or it.get("id")
                     les = lessons.get(lid)
                     d["lesson_id"] = lid if les else None
-                    d["link"] = f"/s-classroom/{lid}" if les and les.status == "published" and not studio_only() else None
-                    if studio_only():
+                    d["link"] = f"/s-classroom/{lid}" if les and les.status == "published" and not gated(cid) else None
+                    if gated(cid):
                         d["soon"] = True  # demo: interactive lessons still use the animated-portrait lecturer
                     if lid in vf_done:
                         d["status"] = "done"
@@ -183,10 +193,10 @@ async def item_states(db: AsyncSession, user: User, course_ids: list[str]) -> di
                         s = subs.get(a.id)
                         if s:
                             d["status"] = "done" if s.status in DONE_SUB else "progress"
-                elif typ == "video" and studio_only() and not (pm := production_manifest(cid, it.get("id"))):
+                elif typ == "video" and gated(cid) and not (pm := production_manifest(cid, it.get("id"))):
                     d["soon"] = True  # demo: lecture video not produced yet
                 else:
-                    if typ == "video" and studio_only():  # demo: the studio video is the whole lecture, so its length is the lecture's
+                    if typ == "video" and gated(cid):  # demo: the studio video is the whole lecture, so its length is the lecture's
                         d["dur"] = max(1, round(pm.get("duration", 60) / 60))
                     d["link"] = f"/s-lesson?course={cid}&item={it.get('id')}"
                     st = lp.get((cid, it.get("id")))

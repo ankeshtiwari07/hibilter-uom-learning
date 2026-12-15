@@ -41,7 +41,8 @@ async def start(body: StartIn, db: AsyncSession = Depends(get_db), user: User = 
     lesson = await db.get(Lesson, body.lesson_id)
     if not lesson or lesson.status != "published":
         raise HTTPException(404, "Lesson not found")
-    if os.environ.get("STUDIO_ONLY") == "1":  # demo: the animated-portrait classroom is closed to everyone
+    from ..routers._student_util import gated
+    if gated(lesson.course_id):  # demo: the animated-portrait classroom is closed except for NARRATED_OPEN courses
         raise HTTPException(403, "Interactive lessons aren't open in the demo yet.")
     if user.role == "student":
         enrolled = (await db.execute(select(Enrolment).where(Enrolment.user_id == user.id, Enrolment.course_id == lesson.course_id))).scalar_one_or_none()
@@ -146,7 +147,10 @@ async def list_lessons(db: AsyncSession = Depends(get_db), user: User = Depends(
     from ..models import Course
     q = select(Lesson, Course).join(Course, Course.id == Lesson.course_id)
     if user.role == "student" and os.environ.get("STUDIO_ONLY") == "1":
-        return []  # demo: interactive lessons are closed to students until their lecturers are produced
+        from ..routers._student_util import narrated_open
+        if not narrated_open():
+            return []  # demo: interactive lessons are closed to students until their lecturers are produced
+        q = q.where(Course.id.in_(sorted(narrated_open())))
     if user.role == "student":
         q = q.join(Enrolment, Enrolment.course_id == Course.id).where(Enrolment.user_id == user.id, Lesson.status == "published")
     elif user.role == "lecturer":

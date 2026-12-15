@@ -101,6 +101,7 @@ def produce(ref: str, *, draft: bool, max_seconds: float | None, publish: bool, 
     # generated performance + segments
     if not draft and stage_src is None and any(s.kind in ("stage", "intro") for s in shots):
         stage_src = engines.stage_keyframe(lec.lecturer)
+    plate = engines.studio_dir() / "keyframes" / lec.lecturer.id / "plate.png"   # optional: anchored stage takes
     segs, audios = [], []
     for i, s in enumerate(shots):
         seg = work / f"s{i:02d}_{s.kind}.mp4"
@@ -118,7 +119,8 @@ def produce(ref: str, *, draft: bool, max_seconds: float | None, publish: bool, 
             src = engines.talk(img, wav, prompt, f"{ref} shot {i} {s.kind}")
         prev = shots[i - 1] if i else None
         cont = s.kind == "stage" and prev is not None and prev.kind == "stage" and prev.chapter == s.chapter
-        compose.segment(s, src, seg, panels=panels.get(i), lower=lower if s.lower_third else None, bug=bug, enter=not cont)
+        compose.segment(s, src, seg, panels=panels.get(i), lower=lower if s.lower_third else None, bug=bug, enter=not cont,
+                       plate=None if draft else plate)
         segs.append(seg)
         audios.append(wav)
         log.info("segment %d/%d %s", i + 1, len(shots), s.kind)

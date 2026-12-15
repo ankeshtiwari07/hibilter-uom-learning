@@ -4,6 +4,7 @@ Lip sync is preserved by construction: each spoken shot's video is generated fro
 under it, at exactly the timeline position where its first frame appears."""
 from __future__ import annotations
 
+import logging
 import subprocess
 from pathlib import Path
 
@@ -12,6 +13,8 @@ import soundfile as sf
 
 from .graphics import PANEL, H, W
 from .plan import GAP, PAD, Shot  # noqa: F401
+
+log = logging.getLogger("studio")
 
 SR = 48000
 FPS = 30
@@ -51,10 +54,23 @@ def _push(zoom: float, dur: float, fy: float = 0.5) -> str:
             f"zoompan=z='1+{zoom}*on/{n}':x='iw/2-(iw/zoom/2)':y='ih*{fy}-(ih/zoom*{fy})':d=1:s={W}x{H}:fps={FPS}")
 
 
+def anchored_paths(src: Path) -> tuple[Path, Path]:
+    """Matted, re-anchored performance for a stage take (tools/anchor_stage.py): colour video + lossless alpha."""
+    return src.with_name(src.stem + ".anch_fg.mp4"), src.with_name(src.stem + ".anch_a.mkv")
+
+
 def segment(shot: Shot, src: Path, out: Path, *, panels: list[Path] | None = None, lower: Path | None = None, bug: Path | None = None,
-            enter: bool = True) -> Path:
-    """Render one shot to a silent 1080p segment of exactly shot.duration seconds."""
+            enter: bool = True, plate: Path | None = None) -> Path:
+    """Render one shot to a silent 1080p segment of exactly shot.duration seconds.
+
+    With a plate (a clean studio backdrop) and an anchored take, a stage shot is built as plate → slide panels → the matted
+    lecturer → badge, so the lecturer always stands in front of the slides and never behind them."""
     d = shot.duration
+    fg, al = anchored_paths(src)
+    anch = plate is not None and plate.exists() and shot.kind in ("stage", "intro") and fg.exists() and al.exists()
+    if plate is not None and shot.kind in ("stage", "intro") and not anch:
+        log.warning("stage take %s has no anchored matte: lecturer may pass behind the slide panel", src.name)
+    take, src = src, (plate if anch else src)
     still = src.suffix.lower() in (".png", ".jpg", ".jpeg")
     args = (["-loop", "1", "-framerate", str(FPS), "-t", f"{d:.3f}", "-i", str(src)] if still else ["-i", str(src)])
     chain = [] if still else [f"fps={FPS}", "tpad=stop_mode=clone:stop_duration=5", f"trim=duration={d:.3f}", "setpts=PTS-STARTPTS"]
@@ -78,6 +94,14 @@ def segment(shot: Shot, src: Path, out: Path, *, panels: list[Path] | None = Non
         graph.append(f"[{idx}:v]format=rgba,{fin}[p{idx}]")
         graph.append(f"[{cur}][p{idx}]overlay=x='{x}':y={py}:enable='between(t,{t0:.2f},{t1:.2f})'[v{idx}]")
         cur, idx = f"v{idx}", idx + 1
+    if anch:
+        vc = f"fps={FPS},tpad=stop_mode=clone:stop_duration=5,trim=duration={d:.3f},setpts=PTS-STARTPTS"
+        args += ["-i", str(fg), "-i", str(al)]
+        graph.append(f"[{idx}:v]{vc},format=rgba[f{idx}]")
+        graph.append(f"[{idx + 1}:v]{vc},format=gray[a{idx}]")
+        graph.append(f"[f{idx}][a{idx}]alphamerge[k{idx}]")
+        graph.append(f"[{cur}][k{idx}]overlay=0:0[v{idx}]")
+        cur, idx = f"v{idx}", idx + 2
     if lower:
         args += ["-loop", "1", "-framerate", str(FPS), "-t", f"{d:.3f}", "-i", str(lower)]
         e = min(d - 0.4, 6.5)

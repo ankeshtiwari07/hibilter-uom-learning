@@ -22,6 +22,8 @@ class Lecturer:
     gender: str
     voice_id: str
     portrait: Path
+    lang: str = "en"
+    say: str = ""            # how the lecturer's name is spoken (e.g. Malayalam script); defaults to name
 
 
 @dataclass
@@ -66,6 +68,7 @@ def _seed(key: str) -> list[dict]:
 def lecturer(aid: str) -> Lecturer:
     a = next(x for x in _seed("AVATARS") if x["id"] == aid)
     return Lecturer(id=aid, name=a["name"], subject=a["subject"], gender=a["gender"], voice_id=a.get("tts") or a["voice_id"],
+                    lang=(a.get("calib") or {}).get("lang", "en"), say=(a.get("calib") or {}).get("say_name", ""),
                     portrait=assets_dir() / "portraits" / PORTRAITS[aid])
 
 
@@ -83,7 +86,7 @@ def load(ref: str) -> Lecture:
                 body = {k: it.get(k) for k in ("title", "chapters", "objectives")}
                 dg = hashlib.sha256(json.dumps([body, cur["presenter"]], sort_keys=True).encode()).hexdigest()[:12]
                 c = courses.get(cid, {})
-                return Lecture(course_id=cid, course_code=c.get("code", cid), course_title=c.get("title", cid), item_id=iid,
+                return Lecture(course_id=cid, course_code=c.get("code", cid), course_title=c.get("spoken_title") or c.get("title", cid), item_id=iid,
                                title=it["title"], module=m["title"], objectives=it.get("objectives", []), chapters=it["chapters"],
                                lecturer=lecturer(cur["presenter"]), digest=dg)
     raise SystemExit(f"no item {iid} in {cid}")

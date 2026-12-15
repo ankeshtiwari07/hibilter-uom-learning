@@ -96,6 +96,9 @@ def plan(lec: Lecture, voiced: list[list[Line]], intro: Line, max_seconds: float
 
 
 def intro_text(lec: Lecture) -> str:
+    if lec.lecturer.lang == "ml":
+        return (f"നമസ്കാരം, ഞാൻ {lec.lecturer.say or lec.lecturer.name}. {lec.course_title} എന്ന കോഴ്സിലേക്ക് സ്വാഗതം. "
+                f"ഈ ക്ലാസിൽ: {lec.title}.")
     return f"Hello, I'm {lec.lecturer.name}. Welcome to {lec.course_title}. In this lecture: {lec.title}."
 
 

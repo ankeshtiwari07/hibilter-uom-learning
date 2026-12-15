@@ -10,8 +10,8 @@
   --shadow:0 1px 2px rgba(16,32,56,.06),0 4px 14px rgba(16,32,56,.06);
   --shadow-lg:0 10px 40px rgba(10,26,51,.18);
   --r:10px; --r-sm:6px; --r-lg:14px;
-  --f-display:"Newsreader","Iowan Old Style","Palatino Linotype",Georgia,serif;
-  --f-body:"IBM Plex Sans","Segoe UI",system-ui,-apple-system,sans-serif;
+  --f-display:"Newsreader","Noto Sans Malayalam","Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --f-body:"IBM Plex Sans","Noto Sans Malayalam","Segoe UI",system-ui,-apple-system,sans-serif;
   --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
   --stage-bg:#1A2433; --stage-fg:#F2F5F9;
 }

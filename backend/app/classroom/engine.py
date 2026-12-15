@@ -25,7 +25,7 @@ def _now():
 
 
 def avatar_dict(a: Avatar) -> dict:
-    return {"id": a.id, "name": a.name, "short": a.short, "teach": a.teach, "subject": a.subject}
+    return L.adict(a)
 
 
 class Ctx:
@@ -34,6 +34,7 @@ class Ctx:
     def __init__(self, db: AsyncSession, s: VFSession, lesson: Lesson, avatar: Avatar, user: User, attempts: list[VFAttempt]):
         self.db, self.s, self.lesson, self.avatar, self.user = db, s, lesson, avatar, user
         self.content = lesson.content
+        L.LANG.set((avatar.calib or {}).get("lang", "en"))
         self.attempts = attempts
         self.say: list[dict] = []
         self.extra: dict = {}
@@ -203,7 +204,7 @@ async def run_action(c: Ctx, action: str, p: dict):
             c.speak(L.resume(c.name)); teach(c)
         else:
             c.go("WELCOME")
-            c.speak(L.welcome(L.greeting(int(p.get("hour", _now().hour))), c.name, avatar_dict(c.avatar)))
+            c.speak(L.welcome(L.greeting(int(p.get("hour", _now().hour))), c.name, avatar_dict(c.avatar), L.topic_of(c.content)))
     elif action == "welcomed":
         c.go("TEACHING"); teach(c)
     elif action == "line_done":  # client reports progress through the teaching lines (for pause / repeat)
@@ -215,7 +216,7 @@ async def run_action(c: Ctx, action: str, p: dict):
         s.mode = ""
         if cp:
             c.go("QUESTION")
-            c.speak([L.ask_intro(s.seg, cp["mandatory"], c.name), L.question(cp), L.TYPE_IT])
+            c.speak([L.ask_intro(s.seg, cp["mandatory"], c.name), L.question(cp), L.type_it()])
         else:
             next_segment(c)
     elif action == "asked":
@@ -303,11 +304,11 @@ async def run_action(c: Ctx, action: str, p: dict):
         s.resume_state = None
         c.event("resume")
         if to == "WELCOME":
-            c.speak(L.welcome(L.greeting(int(p.get("hour", _now().hour))), c.name, avatar_dict(c.avatar)))
+            c.speak(L.welcome(L.greeting(int(p.get("hour", _now().hour))), c.name, avatar_dict(c.avatar), L.topic_of(c.content)))
         elif to == "TEACHING":
             teach(c)
         elif to == "QUESTION":
-            c.speak([L.question(cp), L.TYPE_IT])
+            c.speak([L.question(cp), L.type_it()])
         elif to == "FEEDBACK":
             c.go("RETRY_OR_CONTINUE")
     elif action == "repeat":
@@ -326,6 +327,7 @@ async def run_action(c: Ctx, action: str, p: dict):
             raise Blocked("That lecturer isn't available")
         s.avatar_id = av.id
         c.avatar = av
+        L.LANG.set((av.calib or {}).get("lang", "en"))
         c.speak(L.switched(c.name, avatar_dict(av)))
         c.event("switch_avatar", to=av.id)
     elif action == "save_exit":

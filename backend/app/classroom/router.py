@@ -176,8 +176,8 @@ async def ask(sid: str, body: AskIn, db: AsyncSession = Depends(get_db), user: U
     res = await side_answer(db, c, body.q)
     c.event("side_question", q=body.q[:200], grounded=res["grounded"], engine=res["engine"])
     await db.commit()
-    from .lines import SIDE_AI, line_hash
-    say_lines = SIDE_AI if res["engine"] == "claude" else [res["answer"]]
+    from .lines import line_hash, side_ai
+    say_lines = side_ai() if res["engine"] == "claude" else [res["answer"]]
     res["say"] = [{"id": line_hash(c.avatar.id, t), "text": t, "kind": "speech"} for t in say_lines]
     return res
 

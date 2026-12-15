@@ -11,7 +11,7 @@ from ..core.config import get_settings
 
 SEED = Path(__file__).resolve().parent.parent / "seed"
 PORTRAITS = {"henri": "henri.png", "isabelle": "isabelle.png", "arjun": "arjun.png", "nalini": "nalini.png", "elena": "elena.png",
-             "lucas": "lucas.png"}
+             "lucas": "lucas.png", "komal": "komal.png", "komal_ml": "komal.png"}
 
 
 @dataclass

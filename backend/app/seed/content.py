@@ -156,7 +156,7 @@ async def sync_course(db, path: Path) -> dict:
                 for aid in les.avatars or [presenter]:
                     a = await db.get(Avatar, aid)
                     # name-free lines only; a learner's personalised lines are queued when their session starts
-                    texts = [x for x in L.inventory(content, {"id": a.id, "name": a.name, "teach": a.teach}, names)
+                    texts = [x for x in L.inventory(content, L.adict(a), names)
                              if not any(f" {n}" in f" {x}" for n in names)]
                     stats["lines"] += await enqueue_lines(db, aid, texts)
             elif typ in ("quiz", "assignment"):

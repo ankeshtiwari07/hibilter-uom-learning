@@ -22,7 +22,7 @@ async def enqueue(lesson_id: str, avatar_ids: list[str] | None, names: list[str]
         added = 0
         for aid in ids:
             av = await db.get(Avatar, aid)
-            adict = {"id": av.id, "name": av.name, "teach": av.teach}
+            adict = L.adict(av)
             have = set((await db.execute(select(MediaClip.hash).where(MediaClip.avatar_id == aid))).scalars())
             for text in L.inventory(lesson.content, adict, sorted(set(names))):
                 h = L.line_hash(aid, text)

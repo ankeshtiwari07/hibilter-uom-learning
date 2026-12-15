@@ -4,7 +4,7 @@ from __future__ import annotations
 import re
 from functools import lru_cache
 
-IDK = re.compile(r"^(i\s*(don'?t|do not)\s*know|idk|no idea|not sure|\?+$|pass$|skip$|dunno|nothing)", re.I)
+IDK = re.compile(r"^(i\s*(don'?t|do not)\s*know|idk|no idea|not sure|\?+$|pass$|skip$|dunno|nothing|അറിയില്ല|അറിഞ്ഞുകൂടാ|ഉറപ്പില്ല|ഒരു ധാരണയുമില്ല)", re.I)
 
 
 @lru_cache(maxsize=512)

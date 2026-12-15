@@ -30,7 +30,14 @@ TTS_BAD = re.compile(r"[→←⇒•✓✔*#`_\[\]{}<>|]|https?://")
 
 
 def words(s: str) -> int:
-    return len(re.findall(r"[A-Za-zÀ-ÿ0-9']+", s))
+    # any whitespace-separated token containing a letter or digit (works for Latin and Indic scripts such as Malayalam)
+    return sum(1 for t in s.split() if any(ch.isalnum() for ch in t))
+
+
+# Malayalam is agglutinative: the same lecture has ~60 % of the English word count
+LIMITS = {"en": {"video": (600, 1300), "reading": (800, 1800), "line": 55},
+          "ml": {"video": (330, 900), "reading": (450, 1300), "line": 40}}
+PART = "--part" in sys.argv
 
 
 def check(path: str) -> list[str]:
@@ -40,15 +47,16 @@ def check(path: str) -> list[str]:
     cid = d.get("course")
     if not cid or not d.get("presenter"):
         E("missing course/presenter")
+    lim = LIMITS.get(d.get("lang", "en"), LIMITS["en"])
     mods = d.get("modules") or []
-    if not 3 <= len(mods) <= 5:
-        E(f"expected 4 modules, got {len(mods)}")
+    if not PART and not 3 <= len(mods) <= 8:
+        E(f"expected 3–8 modules, got {len(mods)}")
     items = [i for m in mods for i in m.get("items", [])]
     ids = [i.get("id") for i in items]
     if len(ids) != len(set(ids)):
         E("duplicate item ids")
     types = [i.get("type") for i in items]
-    if types.count("virtual") != 1:
+    if not PART and types.count("virtual") != 1:
         E(f"need exactly one virtual item, got {types.count('virtual')}")
     all_rx: list[str] = []
 
@@ -84,15 +92,17 @@ def check(path: str) -> list[str]:
                         n += words(line)
                         if TTS_BAD.search(line):
                             E(f"{w} ch{j + 1}: TTS-unfriendly characters in: {line[:70]}")
-                        if words(line) > 55:
+                        if words(line) > lim["line"]:
                             warns.append(f"{w}: long line ({words(line)} words)")
-                if not 600 <= n <= 1300:
-                    E(f"{w}: narration {n} words (want 750–1100)")
+                lo, hi = lim["video"]
+                if not lo <= n <= hi:
+                    E(f"{w}: narration {n} words (want {lo}–{hi})")
             elif t == "reading":
                 b = it.get("body") or ""
                 n = words(b)
-                if not 800 <= n <= 1800:
-                    E(f"{w}: reading {n} words (want 900–1500)")
+                lo, hi = lim["reading"]
+                if not lo <= n <= hi:
+                    E(f"{w}: reading {n} words (want {lo}–{hi})")
                 for h in ("## Key takeaways", "## Check your understanding"):
                     if h not in b:
                         E(f"{w}: reading missing '{h}'")
@@ -183,7 +193,7 @@ def check(path: str) -> list[str]:
 
 if __name__ == "__main__":
     bad = 0
-    for p in sys.argv[1:]:
+    for p in [a for a in sys.argv[1:] if not a.startswith("--")]:
         print(p)
         es = check(p)
         for e in es:

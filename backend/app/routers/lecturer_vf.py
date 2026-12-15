@@ -135,7 +135,7 @@ async def put_settings(body: GlobalIn, db: AsyncSession = Depends(get_db), user:
 async def _inventory(db: AsyncSession, lesson: Lesson, avatar: Avatar) -> list[str]:
     names = sorted(set((await db.execute(select(User.first).join(Enrolment, Enrolment.user_id == User.id)
                                          .where(Enrolment.course_id == lesson.course_id))).scalars()))
-    ad = {"id": avatar.id, "name": avatar.name, "short": avatar.short, "teach": avatar.teach, "subject": avatar.subject}
+    ad = L.adict(avatar)
     return L.inventory(lesson.content, ad, names)
 
 

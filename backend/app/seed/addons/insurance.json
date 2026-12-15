@@ -1,0 +1,153 @@
+{
+ "_note": "Health Insurance for Doctors (IC-38 based, own words) — English c10 + Malayalam c11, AI lecturer Prof. Komal (photo used with her consent, confirmed by owner 2026-12-15).",
+ "PROGRAMMES": [
+  {
+   "id": "p-mbbs",
+   "fac": "mhs",
+   "name": "MBBS (Bachelor of Medicine and Bachelor of Surgery)",
+   "level": "Undergraduate",
+   "years": 5
+  }
+ ],
+ "AVATARS": [
+  {
+   "id": "komal",
+   "name": "Prof. Komal",
+   "short": "Prof. Komal",
+   "subject": "Health Insurance & Risk",
+   "teach": "health insurance for doctors",
+   "gender": "female",
+   "voice": "Warm, clear Indian English",
+   "voice_id": "edge:en-IN-NeerjaNeural",
+   "style": "Practical — teaches through hospital, clinic and patient cases",
+   "portrait": "/assets/portraits/komal.png",
+   "calib": {
+    "lip": {
+     "x": 746,
+     "y": 312,
+     "mw": 62,
+     "chin": 350,
+     "jaw": 120,
+     "fade": 0.7,
+     "amp": 12,
+     "smile": 4
+    },
+    "pos": "45% 30%",
+    "pitch": 1,
+    "rate": 1,
+    "voiceHint": [
+     "female",
+     "en-IN"
+    ],
+    "lang": "en"
+   }
+  },
+  {
+   "id": "komal_ml",
+   "name": "Prof. Komal",
+   "short": "Prof. Komal",
+   "subject": "Health Insurance & Risk (Malayalam)",
+   "teach": "ഡോക്ടർമാർക്കുള്ള ആരോഗ്യ ഇൻഷുറൻസ്",
+   "gender": "female",
+   "voice": "Warm, clear Malayalam",
+   "voice_id": "edge:ml-IN-SobhanaNeural",
+   "style": "Practical — teaches through hospital, clinic and patient cases",
+   "portrait": "/assets/portraits/komal.png",
+   "calib": {
+    "lip": {
+     "x": 746,
+     "y": 312,
+     "mw": 62,
+     "chin": 350,
+     "jaw": 120,
+     "fade": 0.7,
+     "amp": 12,
+     "smile": 4
+    },
+    "pos": "45% 30%",
+    "pitch": 1,
+    "rate": 1,
+    "voiceHint": [
+     "female",
+     "ml-IN"
+    ],
+    "lang": "ml",
+    "say_name": "പ്രൊഫസർ കോമൾ"
+   }
+  }
+ ],
+ "COURSES": [
+  {
+   "id": "c10",
+   "code": "MHS-INS101",
+   "title": "Health Insurance for Doctors",
+   "fac": "mhs",
+   "prog": "p-mbbs",
+   "lec": "l2",
+   "vf": "komal",
+   "credits": 2,
+   "weeks": 8,
+   "format": "Online, self-paced",
+   "cv": 3,
+   "sem": "Semester 2 2026/27",
+   "lang": "en",
+   "desc": "How insurance works and how it touches every doctor: contract law, India's public schemes and private health insurance, products, underwriting, cashless and reimbursement claims, patients' rights and grievance routes, and professional indemnity for doctors. Based on the IC-38 syllabus, updated for IRDAI's 2024 health-insurance rules.",
+   "outcomes": [
+    "Explain how insurance pools and transfers risk, and the legal principles of an insurance contract",
+    "Compare India's public health schemes and private health insurance products",
+    "Document a hospital admission so that a patient's cashless or reimbursement claim is handled correctly",
+    "Guide a patient through grievance routes and choose professional indemnity cover"
+   ]
+  },
+  {
+   "id": "c11",
+   "code": "MHS-INS101-ML",
+   "title": "ഡോക്ടർമാർക്കുള്ള ആരോഗ്യ ഇൻഷുറൻസ് (Health Insurance for Doctors — Malayalam)",
+   "fac": "mhs",
+   "prog": "p-mbbs",
+   "lec": "l2",
+   "vf": "komal_ml",
+   "credits": 2,
+   "weeks": 8,
+   "format": "ഓൺലൈൻ, സ്വന്തം വേഗത്തിൽ",
+   "cv": 4,
+   "sem": "Semester 2 2026/27",
+   "lang": "ml",
+   "desc": "ഇൻഷുറൻസ് എങ്ങനെ പ്രവർത്തിക്കുന്നു, ഓരോ ഡോക്ടറെയും അത് എങ്ങനെ ബാധിക്കുന്നു: കരാർ നിയമം, ഇന്ത്യയിലെ പൊതു ആരോഗ്യ പദ്ധതികളും സ്വകാര്യ ആരോഗ്യ ഇൻഷുറൻസും, പോളിസികൾ, അണ്ടർറൈറ്റിംഗ്, ക്യാഷ്‌ലെസ്, റീഇംബേഴ്സ്മെന്റ് ക്ലെയിമുകൾ, രോഗികളുടെ അവകാശങ്ങളും പരാതി പരിഹാര മാർഗങ്ങളും, ഡോക്ടർമാർക്കുള്ള പ്രൊഫഷണൽ ഇൻഡെംനിറ്റി. IC-38 സിലബസിനെ അടിസ്ഥാനമാക്കി, IRDAI-യുടെ 2024 നിയമങ്ങൾ ഉൾപ്പെടുത്തി.",
+   "outcomes": [
+    "ഇൻഷുറൻസ് റിസ്ക് പങ്കിടുകയും കൈമാറുകയും ചെയ്യുന്നത് എങ്ങനെയെന്നും ഇൻഷുറൻസ് കരാറിന്റെ നിയമ തത്വങ്ങളും വിശദീകരിക്കുക",
+    "ഇന്ത്യയിലെ പൊതു ആരോഗ്യ പദ്ധതികളെയും സ്വകാര്യ ആരോഗ്യ ഇൻഷുറൻസ് പോളിസികളെയും താരതമ്യം ചെയ്യുക",
+    "രോഗിയുടെ ക്യാഷ്‌ലെസ് അല്ലെങ്കിൽ റീഇംബേഴ്സ്മെന്റ് ക്ലെയിം ശരിയായി നടക്കുന്ന വിധം ആശുപത്രി രേഖകൾ തയ്യാറാക്കുക",
+    "പരാതി പരിഹാര മാർഗങ്ങളിൽ രോഗിയെ നയിക്കുകയും പ്രൊഫഷണൽ ഇൻഡെംനിറ്റി കവർ തിരഞ്ഞെടുക്കുകയും ചെയ്യുക"
+   ]
+  }
+ ],
+ "ENROL": {
+  "c10": [
+   "s1",
+   "s2",
+   "s3",
+   "s4",
+   "s22",
+   "s25",
+   "s29"
+  ],
+  "c11": [
+   "s1",
+   "s2",
+   "s3",
+   "s4",
+   "s22",
+   "s25",
+   "s29"
+  ]
+ },
+ "ENROL_EMAILS": {
+  "c10": [
+   "demo.student@uom-trial.example"
+  ],
+  "c11": [
+   "demo.student@uom-trial.example"
+  ]
+ }
+}

@@ -84,7 +84,28 @@ def envelope(samples: np.ndarray, sr: int, fps: int = 50) -> str:
     return base64.b64encode((env * 255).astype(np.uint8).tobytes()).decode()
 
 
+def synth_edge(text: str, voice: str) -> tuple[np.ndarray, int]:
+    """Microsoft Edge neural voices (free; used for languages Kokoro lacks, e.g. Malayalam ml-IN, and Indian English en-IN)."""
+    import edge_tts
+    import soundfile as sf
+    with tempfile.TemporaryDirectory() as d:
+        mp3, wav = Path(d) / "a.mp3", Path(d) / "a.wav"
+        for attempt in range(3):
+            try:
+                asyncio.run(edge_tts.Communicate(text, voice).save(str(mp3)))
+                break
+            except Exception:
+                if attempt == 2:
+                    raise
+                time.sleep(2 + attempt * 3)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(mp3), "-ar", "24000", "-ac", "1", str(wav)], check=True)
+        samples, sr = sf.read(str(wav), dtype="float32")
+    return samples, sr
+
+
 def synth(text: str, voice_id: str) -> tuple[np.ndarray, int]:
+    if voice_id.startswith("edge:"):
+        return synth_edge(text, voice_id.removeprefix("edge:"))
     voice, _, lang = voice_id.partition(":")
     samples, sr = kokoro().create(text, voice=voice, speed=1.0, lang=lang or "en-gb")
     return samples, sr
@@ -168,7 +189,7 @@ async def process(clip_hash: str):
                 clip.duration = round(len(samples) / sr, 3)
                 clip.audio_url = f"/media/audio/{clip.hash}.mp3"
                 clip.status = "audio"
-                clip.engine = "kokoro-onnx-v1.0"
+                clip.engine = "edge-tts" if av.voice_id.startswith("edge:") else "kokoro-onnx-v1.0"
                 await db.commit()
             if want_video and s.fal_key and VIDEO_LINES:
                 os.environ["FAL_KEY"] = s.fal_key

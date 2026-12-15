@@ -464,7 +464,7 @@ def _production(li: LearningItem) -> dict | None:
     if not m:
         return None
     return {k: m.get(k) for k in ("video_url", "poster_url", "captions_url", "duration", "chapters", "partial", "built_at", "cues")} | \
-        {"covers_chapters": len(m.get("chapters") or []), "studio_only": studio_only()}
+        {"covers_chapters": len(m.get("chapters") or []), "studio_only": gated(li.course_id)}
 
 
 class ProgressIn(BaseModel):

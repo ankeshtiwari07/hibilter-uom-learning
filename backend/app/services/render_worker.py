@@ -225,7 +225,8 @@ async def next_batch(limit: int = 4) -> list[str]:
         q = select(MediaClip.hash).where(or_(
             MediaClip.status == "pending",
             ((MediaClip.status == "audio") & (MediaClip.attempts < MAX_ATTEMPTS) & MediaClip.qc["want_video"].as_boolean().is_(True)) if (s.fal_key and VIDEO_LINES) else false(),
-        )).order_by(MediaClip.created_at).limit(limit)
+        )).where(~MediaClip.avatar_id.in_(select(Avatar.id).where(Avatar.voice_id.like("eleven:%"))))  # paid voices: host relay under spend guard
+        q = q.order_by(MediaClip.created_at).limit(limit)
         return list((await db.execute(q)).scalars())
 
 

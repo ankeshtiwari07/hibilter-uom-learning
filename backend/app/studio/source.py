@@ -55,10 +55,17 @@ def assets_dir() -> Path:
     return Path(get_settings().assets_dir)
 
 
+def _seed(key: str) -> list[dict]:
+    """Rows from the demo seed plus any add-on packs (app/seed/addons/*.json)."""
+    rows = list(json.loads((SEED / "demo_data.json").read_text()).get(key, []))
+    for f in sorted((SEED / "addons").glob("*.json")):
+        rows += json.loads(f.read_text()).get(key, [])
+    return rows
+
+
 def lecturer(aid: str) -> Lecturer:
-    data = json.loads((SEED / "demo_data.json").read_text())
-    a = next(x for x in data["AVATARS"] if x["id"] == aid)
-    return Lecturer(id=aid, name=a["name"], subject=a["subject"], gender=a["gender"], voice_id=a["tts"],
+    a = next(x for x in _seed("AVATARS") if x["id"] == aid)
+    return Lecturer(id=aid, name=a["name"], subject=a["subject"], gender=a["gender"], voice_id=a.get("tts") or a["voice_id"],
                     portrait=assets_dir() / "portraits" / PORTRAITS[aid])
 
 
@@ -67,7 +74,7 @@ def load(ref: str) -> Lecture:
     import hashlib
     cid, _, iid = ref.partition(":")
     cur = json.loads((SEED / "curriculum" / f"{cid}.json").read_text())
-    courses = {c["id"]: c for c in json.loads((SEED / "demo_data.json").read_text())["COURSES"]}
+    courses = {c["id"]: c for c in _seed("COURSES")}
     for m in cur["modules"]:
         for it in m["items"]:
             if it["id"] == iid:
@@ -98,6 +105,8 @@ def voice(lec: Lecturer, text: str) -> Line:
     h = line_hash(lec.id, text)
     path = media_root() / "audio" / f"{h}.mp3"
     if not path.exists():
+        if lec.voice_id.startswith("eleven:"):  # paid voice: lines are voiced by the host relay under the spend guard, never here
+            raise SystemExit(f"line not voiced yet for {lec.id}: {text[:60]}")
         from ..services.render_worker import synth, to_mp3
         samples, sr = synth(text, lec.voice_id)
         to_mp3(samples, sr, path)

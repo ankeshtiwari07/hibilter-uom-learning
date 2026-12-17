@@ -42,7 +42,7 @@ export default function Classroom() {
   const [answer, setAnswer] = useState(''); const [emptyErr, setEmptyErr] = useState(false)
   const [assist, setAssist] = useState<Snap['assist'] | null>(null)
   const [side, setSide] = useState<{ q: string; a?: string; busy: boolean; citations?: any[]; engine?: string } | null>(null)
-  const [ask, setAsk] = useState(''); const [busy, setBusy] = useState(false); const [prep, setPrep] = useState(false)
+  const [ask, setAsk] = useState(''); const [busy, setBusy] = useState(false); const [prep, setPrep] = useState(false); const [rendered, setRendered] = useState(false)
   const [blocked, setBlocked] = useState<string | null>(null); const [showA11y, setShowA11y] = useState(false)
   const [focus, setFocus] = useState(false); const [switching, setSwitching] = useState(false); const [presenter] = useState(sp.get('presenter') === '1')
   const [video, setVideo] = useState<string | null>(null)
@@ -74,7 +74,8 @@ export default function Classroom() {
     // no_rig: lecturer appears only in produced studio video; the live lesson is voice + captions, no animated portrait
     if (!avatar.calib?.no_rig) rigRef.current = mountAvatar(stageRef.current, avatar, !!prefs.reducedMotion)
     setPrep(!Voice.ready(avatar.id)); Voice.load(avatar.id).then(() => setPrep(false))
-    get(`/api/vf/media/${avatar.id}?lesson_id=${lessonId}`).then(m => Voice.setManifest(avatar.id, m)).catch(() => { })
+    setRendered(false)
+    get(`/api/vf/media/${avatar.id}?lesson_id=${lessonId}`).then(m => { Voice.setManifest(avatar.id, m); setRendered(Object.values(m || {}).some((x: any) => x?.audio_url)) }).catch(() => { })
     return () => { rigRef.current?.destroy(); rigRef.current = null }
   }, [avatar?.id, prefs.reducedMotion, !!lesson.data]) // eslint-disable-line
   useEffect(() => () => { playId.current++; Voice.cancel() }, [])
@@ -225,7 +226,7 @@ export default function Classroom() {
     ia = <><div className="iah"><h3>Ready when you are</h3></div><div className="iab">
       <p>{a.name} will teach this lesson, ask you questions and wait for your typed answers before moving on.</p>
       <dl className="kv"><dt>Learner</dt><dd>{me?.name}</dd><dt>Checkpoints</dt><dd>{segs.filter(x => x.checkpoint.mandatory).length} mandatory · {segs.filter(x => !x.checkpoint.mandatory).length} optional</dd>
-        <dt>Answer checking</dt><dd>Against lecturer-defined concepts</dd><dt>Voice</dt><dd>{prep ? 'Preparing voice…' : Voice.ready(a.id) ? 'Natural neural voice with lip-sync' : 'Browser voice'}</dd></dl>
+        <dt>Answer checking</dt><dd>Against lecturer-defined concepts</dd><dt>Voice</dt><dd>{prep ? 'Preparing voice…' : (Voice.ready(a.id) || rendered) ? (avatar?.calib?.no_rig ? 'Natural neural voice' : 'Natural neural voice with lip-sync') : 'Browser voice'}</dd></dl>
       {sv ? <><div className="note teal"><Icon n="save" /><div>Saved session found: <b>{sv.title}</b>.</div></div>
         <div className="row"><button className="btn teal" onClick={() => start(true)} disabled={prep}><Icon n="playc" />Resume from last checkpoint</button><button className="btn" onClick={() => start(false)} disabled={prep}>Start over</button></div></>
         : <button className="btn teal lg" onClick={() => start(false)} disabled={prep || !a}>{prep ? <><span className="typing"><i /><i /><i /></span> Preparing voice…</> : <><Icon n="playc" />Start session</>}</button>}

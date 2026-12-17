@@ -1,0 +1,69 @@
+{
+ "_note": "Hibilter Product Academy (c12): 22 product walkthroughs + user manuals and 13 industry videos from ~/product-training; NDA videos excluded. Presenter Saarthi; videos are pre-produced studio manifests, no lines are voiced.",
+ "AVATARS": [
+  {
+   "id": "saarthi",
+   "name": "Saarthi",
+   "short": "Saarthi",
+   "subject": "Hibilter products and solutions",
+   "teach": "Hibilter products and industry solutions",
+   "gender": "female",
+   "voice": "Riya (ElevenLabs), Indian English",
+   "voice_id": "eleven:vYENaCJHl4vFKNDYPr8y",
+   "style": "Story-led: a customer's problem, the product, then the proof",
+   "portrait": "/assets/portraits/saarthi.jpg",
+   "calib": {
+    "lip": {
+     "x": 0,
+     "y": 0,
+     "mw": 0,
+     "chin": 0,
+     "jaw": 0,
+     "fade": 0,
+     "amp": 0,
+     "smile": 0
+    },
+    "pos": "50% 30%",
+    "pitch": 1,
+    "rate": 1,
+    "voiceHint": [
+     "female",
+     "en-IN"
+    ],
+    "lang": "en"
+   }
+  }
+ ],
+ "COURSES": [
+  {
+   "id": "c12",
+   "code": "CILL-HIB101",
+   "title": "Hibilter Product Academy",
+   "fac": "cill",
+   "lec": "l2",
+   "credits": 2,
+   "weeks": 5,
+   "format": "Online, self-paced",
+   "cv": 2,
+   "sem": "Semester 2 2026/27",
+   "lang": "en",
+   "desc": "Every Hibilter product in one place: a story-led walkthrough of each product with Saarthi, its user manual, and how the products come together for thirteen industries."
+  }
+ ],
+ "ENROL": {
+  "c12": [
+   "s1",
+   "s2",
+   "s3",
+   "s4",
+   "s22",
+   "s25",
+   "s29"
+  ]
+ },
+ "ENROL_EMAILS": {
+  "c12": [
+   "demo.student@uom-trial.example"
+  ]
+ }
+}

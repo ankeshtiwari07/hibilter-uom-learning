@@ -3,7 +3,7 @@
 import { LIP_FS } from './lipShader'
 
 export type Calib = { x: number; y: number; mw: number; chin: number; jaw: number; fade: number; amp: number; smile?: number }
-export type AvatarInfo = { id: string; name: string; portrait: string; listen_portrait?: string | null; calib: { lip?: Calib; pos?: string } }
+export type AvatarInfo = { id: string; name: string; portrait: string; listen_portrait?: string | null; calib: { lip?: Calib; pos?: string; no_rig?: boolean } }
 export type Rig = {
   setMouth(v: number): void; setMood(m: string): void; nodOnce(): void; setState(s: string): void; destroy(): void; el: HTMLElement
 }

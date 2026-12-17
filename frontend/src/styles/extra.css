@@ -107,3 +107,13 @@ button.fcard{font:inherit;color:inherit;background:var(--surface)}
 .vc-who span{display:flex;flex-direction:column}
 .vc-title{margin:0;font-size:17px}
 .vc-ch{display:flex;flex-wrap:wrap;gap:6px}
+
+/* lecturers flagged calib.no_rig: no animated portrait, voice + captions only */
+.lec-main.solo{grid-template-columns:1fr}
+.stage .voiceonly{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;opacity:.85}
+.stage .voiceonly svg{width:34px;height:34px;opacity:.7}
+.stage .voiceonly b{font-size:20px}
+.stage .voiceonly span{font-size:13px;opacity:.75}
+.stage .voiceonly.on svg{opacity:1;animation:vopulse 1.1s ease-in-out infinite}
+@keyframes vopulse{50%{transform:scale(1.12)}}
+@media (prefers-reduced-motion:reduce){.stage .voiceonly.on svg{animation:none}}

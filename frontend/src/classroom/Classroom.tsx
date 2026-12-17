@@ -71,7 +71,8 @@ export default function Classroom() {
   useEffect(() => {
     if (!avatar || !stageRef.current) return
     stageRef.current.innerHTML = ''
-    rigRef.current = mountAvatar(stageRef.current, avatar, !!prefs.reducedMotion)
+    // no_rig: lecturer appears only in produced studio video; the live lesson is voice + captions, no animated portrait
+    if (!avatar.calib?.no_rig) rigRef.current = mountAvatar(stageRef.current, avatar, !!prefs.reducedMotion)
     setPrep(!Voice.ready(avatar.id)); Voice.load(avatar.id).then(() => setPrep(false))
     get(`/api/vf/media/${avatar.id}?lesson_id=${lessonId}`).then(m => Voice.setManifest(avatar.id, m)).catch(() => { })
     return () => { rigRef.current?.destroy(); rigRef.current = null }
@@ -316,10 +317,11 @@ export default function Classroom() {
         <div className="stage">
           <div className="bgx" /><div className="shelf" /><div className="win" />
           <div ref={stageRef} style={{ position: 'absolute', inset: 0 }} />
+          {avatar?.calib?.no_rig && !video && <div className={`voiceonly${speaking ? ' on' : ''}`} aria-hidden="true"><Icon n="vol" /><b>{a.name}</b><span>Voice lesson · captions available</span></div>}
           {video && <video ref={videoRef} key={video} className="media" src={video} playsInline preload="auto" style={{ objectPosition: avatar?.calib?.pos }}
             onEnded={() => endVideo(true)} onError={() => endVideo(false)} />}
           <div className="ov-top"><span className={`live ${LIVE[st] || ''}`}><i /><span>{s?.state_label || 'Ready'}</span></span>
-            {!video && <span className="sim">Animated portrait with lip-sync driven by the lecturer’s neural voice. Full-body video plays where rendered.</span>}</div>
+            {!video && !avatar?.calib?.no_rig && <span className="sim">Animated portrait with lip-sync driven by the lecturer’s neural voice. Full-body video plays where rendered.</span>}</div>
           <div className="namecard"><b>{a.name}</b><span>{a.subject} · AI digital faculty</span></div>
           {captions && speaking && caption && <div className="caps">{caption}</div>}
           {st === 'PAUSED' && <div className="pausedov"><div className="box"><Icon n="pause" /><b>Lesson paused</b><span className="small" style={{ color: '#B9C7D8' }}>Your place is kept. Resume when you’re ready.</span><button className="btn teal" onClick={resume}><Icon n="playc" />Resume</button></div></div>}

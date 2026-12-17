@@ -42,17 +42,18 @@ export function Lecture({ data, title, startAt, captionsDefault, reducedMotion, 
   const run = useRef(0); const lineStart = useRef(0); const curRef = useRef(cur); curRef.current = cur
   const tRef = useRef(t); tRef.current = t
   const av = data.avatar
+  // no_rig: this lecturer appears only in produced studio video; narrated slides are voice + captions, no animated portrait
+  const still = !!(av?.calib as any)?.no_rig
 
   // avatar rig + rendered-clip manifest
   useEffect(() => {
-    if (!av || !stageRef.current) return
-    stageRef.current.innerHTML = ''
-    rigRef.current = mountAvatar(stageRef.current, av, !!reducedMotion)
+    if (!av) return
+    if (!still && stageRef.current) { stageRef.current.innerHTML = ''; rigRef.current = mountAvatar(stageRef.current, av, !!reducedMotion) }
     const m: Record<string, any> = {}
     for (const l of flat) if (l.audio_url) m[l.hash] = { audio_url: l.audio_url, envelope: l.envelope, video_url: l.video_url, duration: l.dur }
     Voice.setManifest(av.id, m)
     return () => { rigRef.current?.destroy(); rigRef.current = null }
-  }, [av, flat, reducedMotion])
+  }, [av, still, flat, reducedMotion])
   useEffect(() => () => { run.current++; Voice.cancel() }, [])
 
   const playVideo = useCallback((url: string, r: number, mute: boolean, vol: number) => new Promise<boolean>(resolve => {
@@ -111,17 +112,17 @@ export function Lecture({ data, title, startAt, captionsDefault, reducedMotion, 
   const pct = total ? Math.min(100, (t / total) * 100) : 0
   const pending = data.lines - data.ready
   return <div className="lecture" ref={box} tabIndex={0} onKeyDown={onKey} aria-label={`Lecture: ${title}. Space to play or pause, arrow keys to move between sentences.`}>
-    <div className="lec-main">
+    <div className={`lec-main${still ? ' solo' : ''}`}>
       <div className="lec-slide slide" aria-live="polite">
-        <div className="sh"><Icon n="file" /><span>Chapter {(line?.ch ?? 0) + 1} of {data.chapters.length} · {ch?.title}</span></div>
+        <div className="sh"><Icon n="file" /><span>Chapter {(line?.ch ?? 0) + 1} of {data.chapters.length} · {ch?.title}</span>{still && av && <span className="xs muted" style={{ marginLeft: 'auto' }}>Narrated by {av.name}</span>}</div>
         <div className="sb">{ch && isSlideSpec(ch.slide) ? <SlideBody s={ch.slide} /> : <h3>{ch?.title}</h3>}</div>
       </div>
-      <div className="lec-stage stage">
+      {!still && <div className="lec-stage stage">
         <div className="bgx" /><div className="shelf" /><div className="win" />
         <div ref={stageRef} style={{ position: 'absolute', inset: 0 }} />
         {video && <video ref={videoRef} className="media" src={video} playsInline onEnded={() => endVideo(true)} onError={() => endVideo(false)} />}
         {av && <div className="namecard"><b>{av.name}</b><span>Virtual lecturer · AI-generated</span></div>}
-      </div>
+      </div>}
     </div>
     {cc && line && (playing || t > 0) && <div className="lec-cap" aria-live="polite">{line.text}</div>}
     <div className="lec-ctl">

@@ -115,6 +115,8 @@ def main():
                 run("ffmpeg", "-y", "-v", "error", "-i", str(mp4[0]), "-c", "copy", "-movflags", "+faststart", str(od / "lecture.mp4"))
                 (od / "captions.vtt").write_text(vtt(cues), encoding="utf-8")
                 run("ffmpeg", "-y", "-v", "error", "-ss", "12", "-i", str(mp4[0]), "-frames:v", "1", "-q:v", "3", str(od / "poster.jpg"))
+                if (od / "poster-v2.jpg").exists():  # hand-picked frame from tools/pick_posters.py (eyes open, mouth closed)
+                    manifest["poster_url"] = f"{rel}/poster-v2.jpg"
                 tmp = od / "current.json.tmp"
                 tmp.write_text(json.dumps(manifest, indent=1))
                 tmp.replace(od / "current.json")

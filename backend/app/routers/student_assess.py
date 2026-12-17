@@ -22,7 +22,7 @@ from ..core.config import get_settings
 from ..core.db import get_db
 from ..core.deps import require
 from ..models import Assessment, Course, Submission, User
-from ._student_util import DONE_SUB, GRADED, LOCKED, enrolled_ids, iso, now, staff_names, sync_progress
+from ._student_util import DONE_SUB, GRADED, LOCKED, enrolled_ids, iso, now, staff_names, sync_progress, face_id
 
 router = APIRouter(prefix="/api/student", tags=["student"])
 student = require("student")
@@ -103,7 +103,7 @@ async def assignment(aid: str, db: AsyncSession = Depends(get_db), user: User = 
     ans = _ans(s)
     show_fb = bool(s and s.status in GRADED)
     marker = (await staff_names(db, [s.graded_by])).get(s.graded_by) if show_fb and s.graded_by else None
-    lec = (await staff_names(db, [c.lecturer_id])).get(c.lecturer_id)
+    lec = (await staff_names(db, [face_id(c)])).get(face_id(c))
     history = list(ans.get("history") or [])
     return {**_assign_row(a, c, s), "instructions": a.instructions, "rubric": a.rubric or [], "settings": {
                 "allowed": sorted(ALLOWED), "max_mb": MAX_BYTES // (1024 * 1024), "allow_late": (a.settings or {}).get("allow_late", True)},

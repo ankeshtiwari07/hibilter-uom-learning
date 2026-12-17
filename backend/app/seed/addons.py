@@ -51,7 +51,7 @@ async def apply(db, pack: dict) -> dict:
         # a course goes live only once its curriculum file exists (no empty courses for students)
         if not await db.get(Faculty, c["fac"]) or not (CURRICULUM / f"{c['id']}.json").exists():
             continue
-        meta = {k: c[k] for k in ("weeks", "format", "outcomes", "vf", "lang") if k in c}
+        meta = {k: c[k] for k in ("weeks", "format", "outcomes", "vf", "lang", "shown_lecturer") if k in c}
         row = await db.get(Course, c["id"])
         if not row:
             db.add(Course(id=c["id"], code=c["code"], title=c["title"], faculty_id=c["fac"], programme_id=c.get("prog"),

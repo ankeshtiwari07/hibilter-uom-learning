@@ -96,7 +96,7 @@
    "title": "Health Insurance for Doctors",
    "fac": "mhs",
    "prog": "p-mbbs",
-   "lec": "l-komal",
+   "lec": "l2",
    "vf": "komal",
    "credits": 2,
    "weeks": 8,
@@ -110,7 +110,8 @@
     "Compare India's public health schemes and private health insurance products",
     "Document a hospital admission so that a patient's cashless or reimbursement claim is handled correctly",
     "Guide a patient through grievance routes and choose professional indemnity cover"
-   ]
+   ],
+   "shown_lecturer": "l-komal"
   },
   {
    "id": "c11",
@@ -118,7 +119,7 @@
    "title": "ഡോക്ടർമാർക്കുള്ള ആരോഗ്യ ഇൻഷുറൻസ് (Health Insurance for Doctors — Malayalam)",
    "fac": "mhs",
    "prog": "p-mbbs",
-   "lec": "l-komal",
+   "lec": "l2",
    "vf": "komal_ml",
    "credits": 2,
    "weeks": 8,
@@ -133,7 +134,8 @@
     "രോഗിയുടെ ക്യാഷ്‌ലെസ് അല്ലെങ്കിൽ റീഇംബേഴ്സ്മെന്റ് ക്ലെയിം ശരിയായി നടക്കുന്ന വിധം ആശുപത്രി രേഖകൾ തയ്യാറാക്കുക",
     "പരാതി പരിഹാര മാർഗങ്ങളിൽ രോഗിയെ നയിക്കുകയും പ്രൊഫഷണൽ ഇൻഡെംനിറ്റി കവർ തിരഞ്ഞെടുക്കുകയും ചെയ്യുക"
    ],
-   "spoken_title": "ഡോക്ടർമാർക്കുള്ള ആരോഗ്യ ഇൻഷുറൻസ്"
+   "spoken_title": "ഡോക്ടർമാർക്കുള്ള ആരോഗ്യ ഇൻഷുറൻസ്",
+   "shown_lecturer": "l-komal"
   }
  ],
  "ENROL": {

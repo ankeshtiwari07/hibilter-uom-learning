@@ -18,7 +18,7 @@ from ..core.deps import require
 from ..models import (FAQ, Announcement, AnnouncementRead, Assessment, CalendarEvent, Course, Enrolment, Faculty, Message,
                       Programme, SupportTicket, Thread, User)
 from ..services.assistant import bm25
-from ._student_util import UNI_SCOPES, demo_courses, enrolled_ids, enrolments, iso, now, require_enrolled, set_pref, staff_names, visible_announcements
+from ._student_util import UNI_SCOPES, demo_courses, enrolled_ids, enrolments, iso, now, require_enrolled, set_pref, staff_names, visible_announcements, face_id, lec_ids
 
 router = APIRouter(prefix="/api/student", tags=["student"])
 student = require("student")
@@ -115,8 +115,10 @@ async def messages(db: AsyncSession = Depends(get_db), user: User = Depends(stud
     rows = await thread_rows(db, user, cids, private=True)
     ens = await enrolments(db, user)
     courses = list((await db.execute(select(Course).where(Course.id.in_([e.course_id for e in ens] or ["-"])))).scalars())
-    lec = await staff_names(db, [c.lecturer_id for c in courses])
-    recipients = [{"course_id": c.id, "course_code": c.code, "lecturer_id": c.lecturer_id, "lecturer": lec[c.lecturer_id].name}
+    lec = await staff_names(db, lec_ids(courses))
+    recipients = [{"course_id": c.id, "course_code": c.code, "lecturer_id": c.lecturer_id,
+                   "lecturer": lec[c.lecturer_id].name if face_id(c) == c.lecturer_id or face_id(c) not in lec
+                   else f"{lec[face_id(c)].name} (replies from {lec[c.lecturer_id].name})"}
                   for c in courses if c.lecturer_id in lec]
     return {"threads": rows, "recipients": recipients}
 

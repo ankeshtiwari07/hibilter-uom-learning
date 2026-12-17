@@ -14,7 +14,7 @@ from ..core.db import get_db
 from ..core.deps import require
 from ..models import (Announcement, AnnouncementRead, Assessment, Avatar, LearningItem, MediaClip, CalendarEvent, Course, Enrolment, Event,
                       Faculty, Lesson, Programme, Source, Submission, SupportTicket, User, VFAttempt, VFSession)
-from ._student_util import (DONE_SUB, gated, production_manifest, studio_only, GRADED, enrolled_ids, enrolments, iso, item_states, now, require_enrolled, staff_names,
+from ._student_util import (DONE_SUB, gated, production_manifest, studio_only, GRADED, enrolled_ids, enrolments, iso, item_states, now, require_enrolled, staff_names, face_id, lec_ids,
                             sync_progress, visible_announcements)
 
 router = APIRouter(prefix="/api/student", tags=["student"])
@@ -43,7 +43,7 @@ DEMO_PLAYER = {
 
 def course_card(c: Course, fac: dict, lec: dict, progress: int | None = None, enrolled: bool = False) -> dict:
     meta = c.meta or {}
-    lu = lec.get(c.lecturer_id)
+    lu = lec.get(face_id(c))
     return {"id": c.id, "code": c.code, "title": c.title, "description": c.description, "cover": c.cover, "credits": c.credits,
             "term": c.term, "faculty_id": c.faculty_id, "faculty": fac[c.faculty_id].short if c.faculty_id in fac else "",
             "faculty_name": fac[c.faculty_id].name if c.faculty_id in fac else "", "programme_id": c.programme_id,
@@ -63,7 +63,7 @@ async def dashboard(db: AsyncSession = Depends(get_db), user: User = Depends(stu
     cids = [e.course_id for e in ens]
     courses = {c.id: c for c in (await db.execute(select(Course).where(Course.id.in_(cids or ["-"])))).scalars()}
     fac = await _faculties(db)
-    lec = await staff_names(db, [c.lecturer_id for c in courses.values()])
+    lec = await staff_names(db, lec_ids(courses.values()))
     st = await item_states(db, user, cids)
     prog = {e.course_id: max(e.progress or 0, st["progress"].get(e.course_id, 0)) for e in ens}
     prog_row = await db.get(Programme, user.programme_id) if user.programme_id else None
@@ -208,7 +208,7 @@ async def catalogue(db: AsyncSession = Depends(get_db), user: User = Depends(stu
     courses = list((await db.execute(select(Course).where(Course.status == "published").order_by(Course.code))).scalars())
     fac = await _faculties(db)
     progs = list((await db.execute(select(Programme).order_by(Programme.name))).scalars())
-    lec = await staff_names(db, [c.lecturer_id for c in courses])
+    lec = await staff_names(db, lec_ids(courses))
     ens = {e.course_id: e for e in await enrolments(db, user)}
     avatars = {a.id: a.name for a in (await db.execute(select(Avatar))).scalars()}
     pending = set()
@@ -259,7 +259,7 @@ async def my_courses(db: AsyncSession = Depends(get_db), user: User = Depends(st
     ens = await enrolments(db, user)
     courses = {c.id: c for c in (await db.execute(select(Course).where(Course.id.in_([e.course_id for e in ens] or ["-"])))).scalars()}
     fac = await _faculties(db)
-    lec = await staff_names(db, [c.lecturer_id for c in courses.values()])
+    lec = await staff_names(db, lec_ids(courses.values()))
     return [course_card(courses[e.course_id], fac, lec, e.progress, True) for e in ens if e.course_id in courses]
 
 
@@ -270,7 +270,7 @@ async def my_courses_overview(db: AsyncSession = Depends(get_db), user: User = D
     cids = [e.course_id for e in ens]
     courses = {c.id: c for c in (await db.execute(select(Course).where(Course.id.in_(cids or ["-"])))).scalars()}
     fac = await _faculties(db)
-    lec = await staff_names(db, [c.lecturer_id for c in courses.values()])
+    lec = await staff_names(db, lec_ids(courses.values()))
     st = await item_states(db, user, cids)
     out = []
     for e in ens:
@@ -294,7 +294,7 @@ async def my_courses_overview(db: AsyncSession = Depends(get_db), user: User = D
 async def course_detail(course_id: str, db: AsyncSession = Depends(get_db), user: User = Depends(student)):
     c, en = await require_enrolled(db, user, course_id)
     fac = await _faculties(db)
-    lec = await staff_names(db, [c.lecturer_id])
+    lec = await staff_names(db, lec_ids([c]))
     st = await item_states(db, user, [c.id])
     items = st["items"][c.id]
     modules = []
@@ -320,9 +320,10 @@ async def course_detail(course_id: str, db: AsyncSession = Depends(get_db), user
     sources = (await db.execute(select(Source).where(Source.course_id == c.id, Source.approved.is_(True)).order_by(Source.created_at))).scalars()
     lessons = [l for l in st["lessons"].values() if l.status == "published"]
     card = course_card(c, fac, lec, max(en.progress or 0, st["progress"][c.id]), True)
-    lu = lec.get(c.lecturer_id)
+    lu, owner = lec.get(face_id(c)), lec.get(c.lecturer_id)
     card["lecturer_title"] = lu.title if lu else None
-    card["lecturer_email"] = lu.email if lu else None
+    card["lecturer_email"] = owner.email if owner else None  # contact goes to the owning lecturer
+    card["replies_by"] = owner.name if owner and lu and owner.id != lu.id else None
     return {"course": card, "modules": [m for m in modules if m["items"]], "done": sum(1 for x in items if x["status"] == "done"), "total": len(items),
             "assessments": assess, "vf_lessons": [{"id": l.id, "title": l.title, "done": l.id in st["vf_done"]} for l in lessons],
             "announcements": [{"id": a.id, "title": a.title, "body": a.body, "by": authors[a.author_id].name if a.author_id in authors else "Course team",
@@ -398,7 +399,7 @@ async def lesson_item(course_id: str, item_id: str, db: AsyncSession = Depends(g
         raw = {**raw, **(li.content or {})}
         demo = {}
     lecture = await _lecture(db, li) if li is not None and li.type == "video" else None
-    lec = await staff_names(db, [c.lecturer_id])
+    lec = await staff_names(db, lec_ids([c]))
     notes = (await db.execute(select(Event).where(Event.actor_id == user.id, Event.type == "note", Event.course_id == c.id).order_by(Event.id.desc()))).scalars()
     nav = [x for x in items if x["link"]]
     j = next((k for k, x in enumerate(nav) if x["id"] == item_id), -1)
@@ -406,7 +407,7 @@ async def lesson_item(course_id: str, item_id: str, db: AsyncSession = Depends(g
     related = [x for x in items if x["id"] != item_id and x["link"] and (x["module_id"] == it["module_id"] or x["vf"] or x["type"] == "quiz")][:3]
     return {"course": {"id": c.id, "code": c.code, "title": c.title}, "item": {**it, "index": i + 1},
             "media_url": raw.get("url") or raw.get("video_url"), "body": raw.get("body"),
-            "presenter": (lecture["avatar"]["name"] if lecture else None) or raw.get("presenter") or demo.get("presenter") or (lec[c.lecturer_id].name if c.lecturer_id in lec else None),
+            "presenter": (lecture["avatar"]["name"] if lecture else None) or raw.get("presenter") or demo.get("presenter") or (lec[face_id(c)].name if face_id(c) in lec else None),
             "objectives": raw.get("objectives") or demo.get("objectives") or [],
             "transcript": (lecture["transcript"] if lecture else None) or raw.get("transcript") or demo.get("transcript") or [],
             "lecture": lecture, "version": li.version if li is not None else None,

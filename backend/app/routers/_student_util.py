@@ -219,6 +219,15 @@ async def sync_progress(db: AsyncSession, user: User, course_id: str) -> int:
     return e.progress if e else pct
 
 
+def face_id(c) -> str | None:
+    """The lecturer students see: meta.shown_lecturer (e.g. a virtual lecturer) or the owning lecturer, who still grades and gets messages."""
+    return (c.meta or {}).get("shown_lecturer") or c.lecturer_id
+
+
+def lec_ids(courses) -> list:
+    return [i for c in courses for i in (c.lecturer_id, face_id(c))]
+
+
 async def staff_names(db: AsyncSession, ids) -> dict[str, User]:
     ids = [i for i in set(ids) if i]
     if not ids:

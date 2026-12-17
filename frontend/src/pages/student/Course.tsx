@@ -10,7 +10,7 @@ import { ComposeModal, ThreadList, ThreadModal, ThreadRow } from './threads'
 
 type Item = { id: string; title: string; type: string; dur?: number; vf: boolean; status: string; link: string | null; lesson_id?: string; soon?: boolean }
 type Detail = {
-  course: CourseCard & { lecturer_title?: string; lecturer_email?: string }
+  course: CourseCard & { lecturer_title?: string; lecturer_email?: string; replies_by?: string | null }
   modules: { id: string; title: string; items: Item[] }[]; done: number; total: number
   assessments: { id: string; title: string; type: string; weight: number; due?: string; status: string; score?: number | null; max: number; link?: string | null }[]
   announcements: { id: string; title: string; body: string; by: string; at: string; unread: boolean }[]
@@ -95,7 +95,7 @@ function CourseView({ id, mine }: { id: string; mine: CourseCard[] }) {
         <p className="xs muted" style={{ marginTop: 6 }}>Virtual-faculty checkpoints are formative and carry no marks.</p></>
         : <Empty icon="clip" title="No assessments published yet" />}</Card>
       <Card title="Lecturer"><div className="row" style={{ flexWrap: 'nowrap' }}><Avatar name={c.lecturer || '?'} kind="t" />
-        <div style={{ minWidth: 0 }}><b className="small">{c.lecturer || 'To be confirmed'}</b><div className="xs muted">{d.course.lecturer_title}</div></div></div>
+        <div style={{ minWidth: 0 }}><b className="small">{c.lecturer || 'To be confirmed'}</b><div className="xs muted">{d.course.lecturer_title}</div>{d.course.replies_by && <div className="xs muted">Marking and messages: {d.course.replies_by}</div>}</div></div>
         <div className="row" style={{ marginTop: 10 }}><Link className="btn sm" to="/s-news?tab=msg"><Icon n="msg" />Message</Link></div></Card>
       <Card title="Resources">{d.resources.length ? <div className="list">{d.resources.map(r => <div className="li" key={r.id}><div className="ic"><Icon n="file" /></div>
         <div className="bd"><div className="tt">{r.title}</div><div className="ds">Approved course material · {r.kind}</div></div>

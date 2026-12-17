@@ -27,6 +27,16 @@ async def apply(db, pack: dict) -> dict:
             db.add(Programme(id=p["id"], faculty_id=p["fac"], name=p["name"], level=p["level"], years=p.get("years", 3)))
             st["programmes"] += 1
     await db.flush()
+    # named staff for a pack's courses, e.g. a virtual lecturer; no password, so nobody can sign in as them
+    for sf in pack.get("STAFF", []):
+        row = await db.get(User, sf["id"])
+        if not row:
+            db.add(User(id=sf["id"], email=sf["email"].lower(), password_hash=None, role=sf.get("role", "lecturer"), name=sf["name"],
+                        first=sf["first"], title=sf.get("title"), faculty_id=sf.get("fac")))
+            st["staff"] = st.get("staff", 0) + 1
+        else:
+            row.name, row.first, row.title = sf["name"], sf["first"], sf.get("title")
+    await db.flush()
     for a in pack.get("AVATARS", []):
         row = await db.get(Avatar, a["id"])
         fields = {k: a[k] for k in ("name", "short", "subject", "teach", "gender", "voice", "voice_id", "style", "portrait", "calib")}
@@ -51,6 +61,8 @@ async def apply(db, pack: dict) -> dict:
             st["courses"] += 1
         else:  # refresh descriptive fields; keep anything else stored in meta (e.g. presenter)
             row.title, row.description, row.vf_enabled = c["title"], c.get("desc", ""), bool(c.get("vf"))
+            if c.get("lec") and await db.get(User, c["lec"]):
+                row.lecturer_id = c["lec"]
             row.meta = {**(row.meta or {}), **meta}
             if c.get("status") == "draft":  # a held course stays hidden even after a restart
                 row.status = "draft"

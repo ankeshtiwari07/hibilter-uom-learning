@@ -9,6 +9,17 @@
    "years": 5
   }
  ],
+ "STAFF": [
+  {
+   "id": "l-komal",
+   "name": "Prof. Komal",
+   "first": "Komal",
+   "role": "lecturer",
+   "fac": "mhs",
+   "title": "Virtual lecturer, Health Insurance & Risk",
+   "email": "prof.komal@virtual.uom.example"
+  }
+ ],
  "AVATARS": [
   {
    "id": "komal",
@@ -85,7 +96,7 @@
    "title": "Health Insurance for Doctors",
    "fac": "mhs",
    "prog": "p-mbbs",
-   "lec": "l2",
+   "lec": "l-komal",
    "vf": "komal",
    "credits": 2,
    "weeks": 8,
@@ -107,7 +118,7 @@
    "title": "ഡോക്ടർമാർക്കുള്ള ആരോഗ്യ ഇൻഷുറൻസ് (Health Insurance for Doctors — Malayalam)",
    "fac": "mhs",
    "prog": "p-mbbs",
-   "lec": "l2",
+   "lec": "l-komal",
    "vf": "komal_ml",
    "credits": 2,
    "weeks": 8,
